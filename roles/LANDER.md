@@ -2057,20 +2057,20 @@ Use the interpreter the batch skill's Step 1 names. First check the copy: if its
 list both `--take` and `--done`, it is stale, so do not write. Then fetch the vault and read
 `read_batch.py NN`, once per batch the PR built.
 
+A PARTIAL row here is one this PR built only in part, by your flip or by the PR's deferred scope
+filed on it under ledger ruling R2. A row this PR finished is not one, even while its banner still
+reads PARTIAL.
+
 If that read shows the batch already finished, for example MERGED with this PR, BUILT or DONE,
 stop: nothing is owed. A batch reading MERGED, BUILT or DONE while a row is PARTIAL is the
 exception, and takes the PR OPEN case below.
 
-A PARTIAL row here is one this PR built only in part, by your flip. A row this
-PR finished is not one, even while its banner still reads PARTIAL.
-
 Write MERGED only in the clean case, which the Manager set on 2026-11-27. All of these must hold:
 
 1. The read loaded the ledger, and
-2. no row is PARTIAL by the PR body, the ledger or the workbook's Rows tab, and
-3. no row will read PARTIAL once you flip its banner under 7d-bis or file the PR's deferred scope
+2. no row will read PARTIAL once you flip its banner under 7d-bis or file the PR's deferred scope
    on it under ledger ruling R2, and
-4. this PR built every row.
+3. this PR built every row.
 
 ```
 read_batch.py --done NN --holder "<the Manager cell's text; if empty, Lander <session> at merge>" --state MERGED --note "<repo> PR <N> (<merge sha>) merged" --row <row>="Built in PR <N> (batch NN), proposed <banner state>"
@@ -2079,8 +2079,8 @@ read_batch.py --done NN --holder "<the Manager cell's text; if empty, Lander <se
 Give one `--row` per row still reading Not started or In progress. Write its text as plain words,
 since the shell reads a backtick, double quote or `$`.
 
-**Write PR OPEN, never MERGED, when only a PARTIAL row fails the clean case.** Conditions 1 and 4
-must hold, and 2, 3 or both fail. For condition 4, a row this PR built in part counts as built.
+**Write PR OPEN, never MERGED, when only a PARTIAL row fails the clean case.** Conditions 1 and 3
+must hold, and 2 fails. For condition 3, a row this PR built in part counts as built.
 
 The Manager cell must also hold a Manager's text, with no backtick, double quote or `$`. Otherwise
 take the Table 2 route.
@@ -2090,8 +2090,8 @@ read_batch.py --done NN --holder "<the Manager cell's text>" --state "PR OPEN" -
 ```
 
 Give a `--row` for each row still reading Not started or In progress. Give one too for each
-PARTIAL row whose Status does not already say PARTIAL. Take each proposed banner state from the PR
-body.
+PARTIAL row whose Status does not already say PARTIAL. Take each banner state from your flip,
+which applies R6's routes.
 
 Then add the Table 2 row below as well, naming the PARTIAL rows, so a person sees that the
 remainder needs a Manager. Ledger ruling R6 still holds, and so does the batch skill's *Step 7*
