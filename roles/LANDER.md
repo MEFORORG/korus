@@ -2061,6 +2061,9 @@ If that read shows the batch already finished, for example MERGED with this PR, 
 stop: nothing is owed. A batch reading MERGED, BUILT or DONE while a row is PARTIAL is the
 exception, and takes the PR OPEN case below.
 
+A PARTIAL row here is one this PR built only in part, by your flip. A row this
+PR finished is not one, even while its banner still reads PARTIAL.
+
 Write MERGED only in the clean case, which the Manager set on 2026-11-27. All of these must hold:
 
 1. The read loaded the ledger, and
@@ -2079,11 +2082,8 @@ since the shell reads a backtick, double quote or `$`.
 **Write PR OPEN, never MERGED, when only a PARTIAL row fails the clean case.** Conditions 1 and 4
 must hold, and 2, 3 or both fail. For condition 4, a row this PR built in part counts as built.
 
-A PARTIAL row here is one this PR built only in part, by the PR body or by your flip. A row this
-PR finished is not one, even while its banner still reads PARTIAL.
-
 The Manager cell must also hold a Manager's text, with no backtick, double quote or `$`. Otherwise
-take the Table 2 route, because a Lander holder would hold the batch away from `--next`.
+take the Table 2 route.
 
 ```
 read_batch.py --done NN --holder "<the Manager cell's text>" --state "PR OPEN" --note "<repo> PR <N> (<merge sha>) merged; PARTIAL rows: #A, #B" --row <row>="Built in PR <N> (batch NN), proposed <banner state>" --row <partial row>="Built in part in PR <N> (batch NN), PARTIAL, remainder <a few plain words>"
