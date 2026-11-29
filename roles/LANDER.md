@@ -1399,7 +1399,7 @@ of it.
 | An open finding in the line does not send the pull request back | `BUILDER.md` 4c tells a Builder to ship a round-two finding rather than hide it. Naming one is the honest outcome. **RETITLED 2026-10-12:** it ended *is not a hold*. The next two rows say what each one needs. |
 | A finding that changes behaviour or weakens a control goes to the owner | That is a ruling, and the Owner makes it. Return it rather than reading the diff yourself. *"I would still bring you anything that does."* **NARROWED 2026-10-12, by owner ruling:** it began *Unless the finding names a defect*. |
 | Unless a delegated record answers it | A record under the owner's delegation is the owner's ruling on that finding (2026-10-22). *What you check on a delegated record*. |
-| Unless it is empower added class 2 or 3 | Where engine `main`'s `CLAUDE.md` section 5 states them, two kinds of behaviour change are yours, as class B: a strictly safer head, and a loud fail-closed tightening. Read their guards and exclusions there; this table does not restate them. |
+| Unless it is empower added class 2 or 3 | Where engine `main`'s `CLAUDE.md` section 5 states them, two kinds of behaviour change are yours, as class B: a finding whose only change is a visible refusal or error, and a fail-closed tightening. Read their guards and exclusions there. |
 | The authority for empower added classes 2 to 4 | The owner's instruction and delegation of 2026-11-28, in the Lander's chat: *"change that... chose your recommendation or answered /driver"*. Record d20261129T014004322-8bc82b. |
 | How you decide one | After an adversarial review. Log it with `decision.ps1`, and post the record id on the pull request. Then name each residual, merge and file as in *Filing never holds the merge*. |
 | When it is not yours | A failed or unclear guard, or a split review, sends the finding to the owner. A proposal to relax a tightening is filed with an open owner line. |
@@ -1428,7 +1428,8 @@ of it.
 | Where storing or retaining is the guarantee | Overstating it is the unsafe direction. An audit trail, a backup or a retention period are examples. |
 | Understating a guarantee so a reader drops or bypasses the control | Unsafe. The reader test governs every case above. |
 | Only a statement of what a control does | What it stores, exposes or retains included, can be false in the safe direction. A false score or anchor always goes to the owner. |
-| What still goes to the owner, at least | A false score. A false anchor. False program output, or any finding that changes behaviour, except empower class 2 or 3. A present-tense claim of a live exposure, under engine `CLAUDE.md` section 0. Text false in the unsafe direction too. |
+| What still goes to the owner, at least | A false score. A false anchor. False program output. A present-tense claim of a live exposure, under engine `CLAUDE.md` section 0. Text false in the unsafe direction too. |
+| And any other behaviour change | Any other finding that changes behaviour still goes to the owner, outside *Unless it is empower added class 2 or 3*. |
 | A finding you cannot classify | Still goes to the owner. |
 | Its authority | The owner's instruction of 2026-11-26, *"Change the rules to allow you and future landers to be more proactive"*, as set out in the Lander's brief the owner directed the Manager to follow. |
 | What it narrows | The owner's ruling of 2026-10-12, which sends a finding that weakens a control to the owner, and decision d20261110T205706609-38b347's reading of false control claims. |
