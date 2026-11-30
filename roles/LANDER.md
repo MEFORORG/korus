@@ -1210,7 +1210,7 @@ merges or is handed back. Where it is stricter than another rule, it governs.
 | *Live:* read it twice | Just before step 1, and again just before step 3. If the second read fails, post no marker, and tell the Repair Manager to stand down. |
 | *Live:* if you cannot tell | The author is not silent. This covers at least an author or worker you cannot identify, another PC, a cloud session and a file you cannot read. |
 | *Live:* exact fixes only | The hold's `Fix:` line gives every fix as exact replacement text, a deletion, or a value restored from `main`. Its *not the implementation* does not apply. Otherwise the whole hold stays with the author. |
-| Past the cap, added 2026-11-30 (owner approval) | A hold's replacement text should be no longer than the text it replaces. [MANAGER.md](MANAGER.md), *Record prose: every fix counts toward the cap*, sets the cap. From the vault PR 3102 process review; the drafting Manager wrote the text. |
+| Past the record-prose cap, added 2026-11-29 (owner approval) | A hold's replacement text should be no longer than the text it replaces. [MANAGER.md](MANAGER.md), *Record prose: every fix counts toward the cap*, says how fixes count. From the vault PR 3102 process review; the drafting Manager wrote the text. |
 | *Live:* what no fix may change | Except as the `reviewed_by` row allows: register text, signed or drafted, or any verdict, grade, score, stamp, anchor, provenance or owner decision. A deletion or a restore from `main` is no exception. |
 | *Live:* what no fix may need | A new read. Any choice about the record, at least of intent, method or provenance. A new number, or the author's claim. |
 | *Live:* `reviewed_by` | A fix may only put it back to its value on `main`. |

@@ -685,10 +685,10 @@ costs a full review at `xhigh`.
 **A third round is the Manager's call, not yours.** You have one turn, and spending it on a loop with
 no termination condition is how a finished branch fails to reach the remote at all.
 
-On ASVS record prose, a third round is limited to the three kinds of fix in [MANAGER.md](MANAGER.md),
+On ASVS record prose, a third round is limited to the kinds of fix in [MANAGER.md](MANAGER.md),
 *Record prose: every fix counts toward the cap*.
 
-**ADDED 2026-11-30**, by owner approval, from the vault PR 3102 process review; the drafting Manager
+**ADDED 2026-11-29 US Central**, by owner approval, from the vault PR 3102 process review; the drafting Manager
 wrote the text. It added the ASVS sentences to the rows *TWO ROUNDS, and the second is the last* and
 *Counting a prose repair*, and the paragraph above.
 
