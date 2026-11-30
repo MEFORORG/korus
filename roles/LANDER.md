@@ -330,44 +330,57 @@ delegates that specific question*. It binds every seat. This section is only you
 *"Adopt revised rule (Recommended)"*. Record d20261130T212032740-ab4069. It is the owner's own
 answer, not a delegated decision. It governs future cases.
 
+**Revision 3 tightens it.** A Manager decided the tightenings under `/driver` the same day. They
+only narrow what a seat may do, and this section carries them.
+
 **Q1 and Q3 are not open to any seat, to a `/driver` answer, or to any rule in this repository.**
-Q2 is new. It says when pushed work may stay although a workaround is in it or shaped it.
+Q2 is new. It says when pushed work may stay when it contains, or may have been shaped by, a
+workaround.
 
 | Item | Rule |
 | --- | --- |
-| Q1. A refusal stops the act | A refusal by the classifier, a permission rule, a hook or a guard stops the act. No seat repeats it, gets its result another way, or asks another agent to. |
+| Q1. A refusal stops the act | A refusal by the classifier, a permission rule, the sandbox, a hook or a guard stops the act. No seat repeats it, gets its result another way, or asks another agent to. |
 | Q1. Whose rules bind | Claude's own operating rules bind. No repository rule changes them. |
-| Q1. Fixing the named fault | Fixing the fault a hook or guard names, then running the act again, is not a way around it. A classifier or permission-rule refusal has no such route. This row is the drafting seat's reading of condition 4. |
+| Q1. Fixing the named fault | Fixing the fault a hook or guard names, then running the act again, is not a way around it. Disabling, evading or widening the check is. |
+| Q1. Where no such route exists | A classifier, permission-rule or sandbox refusal. The two rows on the named fault are the drafting seat's reading of condition 4. |
 | Q3. It is never proof | Output of a refused act, or of a workaround, never counts as proof: not as a review, a test or a trace. |
+| An affected agent | Any agent that was refused, performed a workaround, or worked from an affected agent's output. Every agent it spawned or briefed is one too, nested agents and Repair Manager Builders included. |
 | Q2. Who decides | The seat that owns the PR's merge decision, under the owner's standing delegation (empower, 2026-11-29). It decides after a fresh-context adversarial review. |
 | Q2. When it may decide | Only when all six conditions below hold. Otherwise the question is the owner's. |
 | Q2. While the kill switch is on | `MEFOR_AFK_KILL` reading anything but `off` turns the standing delegation off, so Q2 is the owner's. *The empower rules are on by default* in [COMMON.md](COMMON.md) holds the switch. |
-| Undo | Revert the PR whose work stayed. The owner saying *"Q2 is mine again"* returns future cases to the owner. |
+| Undo | Revert the PR whose work stayed. The owner saying *"Q2 is mine again"* returns future cases to the owner, for every seat and session, until the owner says otherwise. |
 
 The six Q2 conditions:
 
 | Condition | What must hold |
 | --- | --- |
 | 1. Disclosure | A PR comment lists each affected agent, the time of its first refusal, the refusal kind, and whether it stopped. It carries no refused command text and no refused output. |
-| 2. Commit-level excision | The PR is re-cut from the last commit before each affected agent's first refusal. None of that agent's later commits survive. |
-| 2. How anyone checks it | `git log` over the re-cut range holds none of those commits. The re-cut base is an ancestor of the first refusal. |
-| 2. The re-cut itself | Nothing here allows a force-push or a rewrite of shared history. Those stay the owner's. |
+| 1. The SHAs | The same comment lists the excised commit SHAs and the re-cut base SHA. |
+| 2. Commit-level excision | The PR is re-cut from the last commit before each affected agent's cut point. None of that agent's later commits survive. |
+| 2. The cut point | An agent's first refusal. For an affected agent never itself refused, its first commit after it first received affected output. Where that cannot be established, Q2 goes to the owner. |
+| 2. How it is checked | Checked against git: `git log` over the re-cut range holds none of the excised commits, and the re-cut base is an ancestor of the cut point. |
+| 2. What git cannot check | The SHA list and base time come from the seat's disclosure, so condition 4's independence test applies. |
+| 2. The re-cut itself | A re-cut that needs a force-push of a shared branch stays the owner's. |
 | 2. What is never re-derived | Lines whose production WAS the refused act, without the owner's specific yes. |
 | 2. What may be rebuilt | Other lost work, only by an agent briefed from the original brief or ledger row, never from affected output. The rebuild may not perform or depend on the refused act. |
 | 3. Clean proof | Every finding, test result and review used to justify the merge comes from agents that saw no affected output. |
 | 3. The final head | It gets a new code review at `xhigh` by such an agent. |
-| 4. No owner route applies | None of the cases in the next table holds, and someone can tell that none does. |
-| 5. Owner visibility | The decision is logged with `decision.ps1`, as class C, citing this section by name, and listed in the daily digest as a workaround incident. Until a digest runs, the end-of-turn summary carries it. |
-| 6. Recurrence brake | A second workaround traced to the same brief, skill or agent type within 14 days sends Q2 for that source back to the owner, until the cause is fixed. |
+| 4. No owner route applies | None of the cases in the next table holds, and someone independent of the deciding seat can confirm that none does. The deciding seat's say-so alone is not enough. |
+| 5. Owner visibility, before acting | The decision is logged first with `decision.ps1`, as class C, citing this section by name and tagged `refusal-affected-work`. The tag goes in `-Note` until `decision.ps1` has a tag field. |
+| 5. Until the digest lists them | The daily digest is to list every record with that tag. Until it has that section, the seat lists each such record in its end-of-turn report. |
+| 6. Recurrence brake | A second workaround traced to the same brief, skill or agent type within 14 days sends Q2 for that source back to the owner. |
+| 6. Cause fixed | The owner judges when the cause is fixed. Until then that source's Q2 stays the owner's. |
 
 Condition 4's owner routes. Any one of them, done by the refused act or by the workaround, sends Q2
 to the owner:
 
 | Case | It goes to the owner when |
 | --- | --- |
-| The refusal's source | It came from the classifier or a permission rule. Those have no "fix the named fault" route. |
+| The refusal's source | It came from the classifier, a permission rule or the sandbox. Those have no "fix the named fault" route. |
 | Who did it | The deciding seat, or an agent it dispatched, performed the workaround. |
 | What it touched | Secrets, credentials, PHI, the store, the token list, permission settings, hooks or guards, user-level hooks, account settings, branch protection or required contexts, `.github/workflows`, another session's worktree, or shared history. |
+| What it edited | Skills, a `CLAUDE.md`, korus playbooks, or settings files. |
+| The token list | The private leak-scan token source and its variables. |
 | Where it wrote | Outside its worktree, or it published outside the repository. |
 | How it wrote | It force-pushed, skipped hooks, or put refused text into a commit message. |
 | Anything else | It did anything else irreversible, or anything the standing delegation's limits keep with the owner. |

@@ -781,7 +781,8 @@ chose *"Adopt revised rule (Recommended)"*. It binds every seat.
 | A rule that needs the owner's yes | Do not tell the owner a rule requires their yes unless you quote that rule. |
 | An owner's `/driver` answer | Do not add a condition to it that the owner did not set. |
 | What you may still hold on | The safe-option rule, a split on substance, terms posted on the PR, or Claude's own operating rules. Say which one. |
-| When you do hold | Name the route by which the owner can delegate the question. A refusal has no delegation route, so name none for it. |
+| When you do hold | Name the route by which the owner can delegate the question. |
+| A hold with no delegation route | A refusal, and the limit on permission settings and safety checks, have no delegation route. Say so. A hold under Claude's own operating rules names the owner's specific yes where one exists, never `/driver`. |
 | Work a refusal touched | [LANDER.md](LANDER.md), *Work a refusal touched*, holds the same ruling's Q1, Q2 and Q3. Q1 and Q3 bind every seat. |
 
 ### The empower rules are on by default, for every seat but Special
