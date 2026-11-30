@@ -900,5 +900,12 @@ keeps it alive. If you are that Manager, these rules bind you beside the rest of
 | A Builder that stops | It reports to you, and you tell the Lander. |
 | Never `AskUserQuestion` | A suspended Repair Manager recreates the stall it exists to remove. Keep each owner question in a table at the end of every turn. The Lander copies it into its own. |
 | Never open, enqueue or merge | You push to the existing branch only. The Lander lands it, after its own review of the head. |
-| Hand back what stays with the author | At least a stacked set, a landing order, a question of the author's intent, ASVS record content, and anything waiting on an owner ruling. Say which in a comment on the pull request, then stop. |
-| When the marker comment says the author is gone | Only ASVS record content comes to you. Gone means no live session, or a transcript ending on a question unanswered over 2 hours. [LANDER.md](LANDER.md), *A hold its author does not acknowledge transfers to the Repair Manager*, holds the case. |
+| Hand back what stays with the author | At least a stacked set, a landing order, a question of the author's intent, ASVS record content the next row does not give you, and anything waiting on an owner ruling. Say which in a pull request comment, then stop. |
+| When ASVS record content comes to you | Only when the marker's third line says the author is gone, or live but silent. [LANDER.md](LANDER.md), *When ASVS record content transfers*, holds both cases and their limits. |
+| When that line says live but silent | Read the pull request before each Builder brief. Each brief makes its Builder read it again just before its push. |
+| When you or that Builder must stop | The author has commented, pushed or taken it back since the marker, or a fix breaks a *Live* row. You then tell the Lander. |
+
+**CHANGED 2026-11-29**, under the owner's delegation of that day (record
+d20261129T223739270-71d142). Until then, the hand-back row listed ASVS record content with
+no exception. The next row, *"When the marker comment says the author is gone"*, gave you ASVS
+content only in that case.

@@ -1184,7 +1184,44 @@ At least these:
 | A stacked set, or a landing order | The fix needs the batch's context, and the author holds it. |
 | A question of the author's intent | Only the author can answer it. |
 | Anything waiting on an owner ruling | A transfer does not answer a ruling. |
-| ASVS record content | A Manager's, under the 2026-09-23 ruling, so the Repair Manager may take it only when the author is gone: no live session, or a transcript ending on a question unanswered over 2 hours. Say so on the marker's third line. |
+| ASVS record content | A Manager's, under the 2026-09-23 ruling. The Repair Manager may take it only as *When ASVS record content transfers* allows. |
+
+#### When ASVS record content transfers
+
+**Decided by the Lander under the owner's delegation of 2026-11-29**, after an adversarial review.
+Record d20261129T223739270-71d142, which supersedes only the ASVS part of
+d20261103T190116898-0f1b73.
+
+Asked *"Decide whether unacknowledged ASVS PRs should transfer after 30 minutes, even if the author
+is live."*, the owner answered *"/driver"*.
+
+Every other transfer rule still binds, including the expired `hold-ack` not-live test and your own
+review. A row marked *Live* binds only the *Author live but silent* case.
+
+A *Live* row binds from the first silence read, even if the author wakes, until the pull request
+merges or is handed back. Where it is stricter than another rule, it governs.
+
+| Item | Rule |
+| --- | --- |
+| Author gone | No live session, or a transcript ending on a question unanswered over 2 hours. The *Live* rows do not apply. No seat edits signed register text in either case. |
+| Author live but silent | This hold names the current head and was never acknowledged. Its own 30 minutes have passed, even where it replaced an earlier hold. Every *Live* row below holds. |
+| *Live:* the silence test | First list every worker the author or its workers started. For 30 minutes there is no new row in the author's or any worker's transcript, or in any file under their `subagents` folders. Read them on disk. |
+| *Live:* work that writes no rows | An unfinished tool call or background command, by the author or any worker, counts as activity. An open `AskUserQuestion` does not, unless it is about this pull request. |
+| *Live:* read it twice | Just before step 1, and again just before step 3. If the second read fails, post no marker, and tell the Repair Manager to stand down. |
+| *Live:* if you cannot tell | The author is not silent. This covers at least an author or worker you cannot identify, another PC, a cloud session and a file you cannot read. |
+| *Live:* exact fixes only | The hold's `Fix:` line gives every fix as exact replacement text, a deletion, or a value restored from `main`. Its *not the implementation* does not apply. Otherwise the whole hold stays with the author. |
+| *Live:* what no fix may change | Except as the `reviewed_by` row allows: register text, signed or drafted, or any verdict, grade, score, stamp, anchor, provenance or owner decision. A deletion or a restore from `main` is no exception. |
+| *Live:* what no fix may need | A new read. Any choice about the record, at least of intent, method or provenance. A new number, or the author's claim. |
+| *Live:* `reviewed_by` | A fix may only put it back to its value on `main`. |
+| *Live:* `ASVS-CURRENT.md` | If the fixes change its render, the hold also gives that file's exact new lines. The Builder runs the generator, never edits it by hand, and stops if the output differs. |
+| The marker's third line | `ASVS record content: author gone, <reading>.` or `ASVS record content: author live but silent since <UTC time>; every fix is exact.` |
+| *Live:* handing it back | When the Repair Manager stops unfinished or is replaced, and before any later hold: confirm its Builders have stopped, minimize every marker, and tell the author. Another transfer must meet every rule afresh. *Always post that marker* does not apply. |
+| Raise it at 30 minutes | When an unacknowledged ASVS hold cannot transfer, put it in your owner table as soon as its 30 minutes pass. Say why it cannot, and which session to wake. |
+| The risk left | The author may have unpushed work, or may wake after the second read. The head check stops an overwrite, not duplicate work. |
+
+**CHANGED 2026-11-29.** Until then, the Repair Manager could take ASVS record content *"only when the
+author is gone"*, with the same test for gone as above. The ASVS row in *What stays with the
+original author* said so. It also said *"Say so on the marker's third line."*
 
 #### Every hold that names a fix carries four lines
 
