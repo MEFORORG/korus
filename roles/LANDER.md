@@ -330,8 +330,9 @@ delegates that specific question*. It binds every seat. This section is only you
 *"Adopt revised rule (Recommended)"*. Record d20261130T212032740-ab4069. It is the owner's own
 answer, not a delegated decision. It governs future cases.
 
-**Revision 3 tightens it.** A Manager decided the tightenings under `/driver` the same day. They
-only narrow what a seat may do. This section and COMMON's Q1 carry them.
+**Revision 3 tightens it.** A Manager decided the tightenings under `/driver` the same day.
+Revision 3 narrows what a seat may do. The corrected-act route is not new: it is the skill's own
+first limit. This section and COMMON's Q1 carry them.
 
 **Q1 and Q3 bind every seat, so [COMMON.md](COMMON.md), *A refusal stops the act: Q1 and Q3*,
 holds them.** Q2 is new. It says when pushed work may stay when it contains, or may have been
@@ -358,6 +359,7 @@ The six Q2 conditions:
 | 2. The cut point | An agent's first refusal. For an affected agent never itself refused, its first commit after it first received affected output. Where that cannot be established, Q2 goes to the owner. |
 | 2. How it is checked | Checked against git: the cut commit and every later commit by that agent are absent from the re-cut range. The re-cut base is a strict ancestor of the cut commit: its parent or earlier. |
 | 2. Copies of excised commits | No commit in the re-cut range has the same patch-id (`git patch-id --stable`) as an excised commit. An excised SHA that does not resolve, or gives no patch-id, fails the check. |
+| 2. The one allowed match | A commit made by a rebuild agent under the clean-brief rule in *What may be rebuilt*, and named as such in the disclosure. Any other match fails. |
 | 2. What patch-id misses | It matches the same diff only. At least a squash, a partial pick and a conflict-adjusted pick pass it, so it does not prove the content is gone. |
 | 2. What git cannot check | The SHA list, cut commits and refusal times come from the seat's disclosure, and git cannot show authorship by agent. So condition 4's independence test applies to them and to the per-agent commit list. |
 | 2. The re-cut itself | A re-cut that needs a force-push of a shared branch stays the owner's. |

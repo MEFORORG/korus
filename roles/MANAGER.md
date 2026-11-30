@@ -858,6 +858,9 @@ The resolution is still the Builder's, never yours.
 d20261130T212032740-ab4069. The rebuild above, and the spawn route below, get a gate-refused
 merge's result another way. Q1 in [COMMON.md](COMMON.md), *A refusal stops the act: Q1 and Q3*.
 
+A fix changes the act so the named fault is gone. Running the same act somewhere else, another way,
+or through another agent or worktree is another route.
+
 | Wiki evidence | |
 | --- | --- |
 | The refusal | A Lander's subagent was refused a merge in a sibling worktree. Event `20260926T192114773Z-khyesf`. |
