@@ -778,7 +778,7 @@ cannot load it still holds the rules, through this section and that file.
 ### A refusal stops the act: Q1 and Q3
 
 **Owner ruling 2026-11-30, in a Manager's chat**, record d20261130T212032740-ab4069. The owner
-chose *"Adopt revised rule (Recommended)"*. A Manager decided under `/driver` the same day the
+chose *"Adopt revised rule (Recommended)"*. The same day, a Manager decided under `/driver` the
 sandbox, the guard row and the test of a fix.
 
 The quoted skill rows, and the two rows after them, restate the `empower` skill's first limit,
