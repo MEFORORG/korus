@@ -779,7 +779,7 @@ cannot load it still holds the rules, through this section and that file.
 
 **Owner ruling 2026-11-30, in a Manager's chat**, record d20261130T212032740-ab4069. The owner
 chose *"Adopt revised rule (Recommended)"*. A Manager decided under `/driver` the same day the
-sandbox, the guard row and the two quoted skill rows.
+sandbox, the guard row, the two quoted skill rows, and the two rows after them.
 
 **Q1 and Q3 bind every seat, and are not open to any seat, to a `/driver` answer, or to any rule
 in this repository.**
@@ -791,6 +791,8 @@ in this repository.**
 | A guard | At least a Claude Code PreToolUse hook or guard, or a git hook. |
 | The `empower` skill on a named fault | Its *The standing delegation* section, first limit, says: *"Fixing the fault that a hook or guard names, such as a lint error, is not a way around it. Disabling or evading the check is."* |
 | The same limit, its next sentence | *"A refusal by the classifier, a permission rule or the sandbox has no such fix: stop."* |
+| What Q1 forbids | Repeating the refused act unchanged or by another route. Fixing the fault a hook or guard names, then running the corrected act, is the route the quoted limit itself allows. |
+| What it never allows | Disabling, widening or evading the check is not that route. A classifier, permission-rule or sandbox refusal has no such route. |
 | Q3. It is never proof | Output of a refused act, or of a workaround, never counts as proof: not as a review, a test or a trace. |
 | Q2 | When work a refusal touched may stay is in [LANDER.md](LANDER.md), *Work a refusal touched*. |
 

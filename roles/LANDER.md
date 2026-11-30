@@ -351,12 +351,13 @@ The six Q2 conditions:
 | Condition | What must hold |
 | --- | --- |
 | 1. Disclosure | A PR comment lists each affected agent, the time of its first refusal, the refusal kind, and whether it stopped. It carries no refused command text and no refused output. |
-| 1. The SHAs | The same comment lists the excised commit SHAs and the re-cut base SHA. |
+| 1. The SHAs | The same comment lists the excised commit SHAs, each affected agent's cut commit, and the re-cut base SHA. |
 | 2. Commit-level excision | The PR is re-cut from the last commit before each affected agent's cut point. None of that agent's later commits survive. |
 | 2. The cut commit | For a refused agent, its first commit after its first refusal. For an agent never itself refused, its cut point, which is already a commit. An agent with no such commit has nothing to excise. |
 | 2. The cut point | An agent's first refusal. For an affected agent never itself refused, its first commit after it first received affected output. Where that cannot be established, Q2 goes to the owner. |
 | 2. How it is checked | Checked against git: the cut commit and every later commit by that agent are absent from the re-cut range. The re-cut base is a strict ancestor of the cut commit: its parent or earlier. |
-| 2. What git cannot check | The SHA list and base time come from the seat's disclosure, so condition 4's independence test applies. |
+| 2. Copies of excised commits | No commit in the re-cut range has the same patch-id (`git patch-id --stable`) as an excised commit. |
+| 2. What git cannot check | The SHA list and base time come from the seat's disclosure, and git cannot show authorship by agent. So condition 4's independence test applies to them and to the per-agent commit list. |
 | 2. The re-cut itself | A re-cut that needs a force-push of a shared branch stays the owner's. |
 | 2. A shared branch | Any branch another session has pushed to, or that has an open pull request, or that another branch is built on. |
 | 2. What is never re-derived | Lines whose production WAS the refused act, without the owner's specific yes. |
