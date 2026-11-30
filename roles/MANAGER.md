@@ -852,11 +852,11 @@ rebuild the change on a fresh branch instead:
 3. Resolve what `--3way` leaves, then commit and push.
 4. Report the new head. You open a replacement pull request and close the old one.
 
-**SUPERSEDED FOR FUTURE CASES by the owner's ruling of 2026-11-30**, record
-d20261130T212032740-ab4069, where the rebuild follows a refused merge. It gets the refused act's
-result another way. Q1 in [COMMON.md](COMMON.md), *A refusal stops the act: Q1 and Q3*.
-
 The resolution is still the Builder's, never yours.
+
+**SUPERSEDED FOR FUTURE CASES by the owner's ruling of 2026-11-30**, record
+d20261130T212032740-ab4069. The rebuild above, and the spawn route below, get a gate-refused
+merge's result another way. Q1 in [COMMON.md](COMMON.md), *A refusal stops the act: Q1 and Q3*.
 
 | Wiki evidence | |
 | --- | --- |

@@ -331,7 +331,7 @@ delegates that specific question*. It binds every seat. This section is only you
 answer, not a delegated decision. It governs future cases.
 
 **Revision 3 tightens it.** A Manager decided the tightenings under `/driver` the same day. They
-only narrow what a seat may do, and this section carries them.
+only narrow what a seat may do. This section and COMMON's Q1 carry them.
 
 **Q1 and Q3 bind every seat, so [COMMON.md](COMMON.md), *A refusal stops the act: Q1 and Q3*,
 holds them.** Q2 is new. It says when pushed work may stay when it contains, or may have been
@@ -352,7 +352,8 @@ The six Q2 conditions:
 | --- | --- |
 | 1. Disclosure | A PR comment lists each affected agent, the time of its first refusal, the refusal kind, and whether it stopped. It carries no refused command text and no refused output. |
 | 1. The SHAs | The same comment lists the excised commit SHAs and the re-cut base SHA. |
-| 2. Commit-level excision | The PR is re-cut from the last commit before each affected agent's cut point. None of that agent's later commits survive. Its cut commit is its first commit after its cut point. |
+| 2. Commit-level excision | The PR is re-cut from the last commit before each affected agent's cut point. None of that agent's later commits survive. |
+| 2. The cut commit | For a refused agent, its first commit after its first refusal. For an agent never itself refused, its cut point, which is already a commit. An agent with no such commit has nothing to excise. |
 | 2. The cut point | An agent's first refusal. For an affected agent never itself refused, its first commit after it first received affected output. Where that cannot be established, Q2 goes to the owner. |
 | 2. How it is checked | Checked against git: the cut commit and every later commit by that agent are absent from the re-cut range. The re-cut base is a strict ancestor of the cut commit: its parent or earlier. |
 | 2. What git cannot check | The SHA list and base time come from the seat's disclosure, so condition 4's independence test applies. |

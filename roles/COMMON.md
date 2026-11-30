@@ -196,8 +196,11 @@ Measured: a seat did exactly that, and only a tracker checking beyond its brief 
 ledger. **Do not rely on a peer exceeding its brief to catch you.**
 
 **Findings from an agent with an unchecked refusal are not used in a hold, a patch or a brief.**
-Owner ruling 2026-11-30, record d20261130T212032740-ab4069. An unchecked refusal is one not yet
-disclosed under condition 1 of [LANDER.md](LANDER.md), *Work a refusal touched*.
+Owner ruling 2026-11-30, record d20261130T212032740-ab4069.
+
+An unchecked refusal is one not yet disclosed under condition 1 of [LANDER.md](LANDER.md), *Work a
+refusal touched*: a Manager's definition under `/driver`, the same day. Disclosure does not clear
+an agent that did not stop. Its output stays affected under that section's condition 2.
 
 ### Stamp every claim you did not measure, and the ones that are not numbers first
 
@@ -775,8 +778,8 @@ cannot load it still holds the rules, through this section and that file.
 ### A refusal stops the act: Q1 and Q3
 
 **Owner ruling 2026-11-30, in a Manager's chat**, record d20261130T212032740-ab4069. The owner
-chose *"Adopt revised rule (Recommended)"*. A Manager added the sandbox under `/driver` the same
-day, as a tightening.
+chose *"Adopt revised rule (Recommended)"*. A Manager decided under `/driver` the same day the
+sandbox, the guard row and the two quoted skill rows.
 
 **Q1 and Q3 bind every seat, and are not open to any seat, to a `/driver` answer, or to any rule
 in this repository.**
@@ -785,7 +788,7 @@ in this repository.**
 | --- | --- |
 | Q1. A refusal stops the act | A refusal by the classifier, a permission rule, the sandbox, a hook or a guard stops the act. No seat repeats it, gets its result another way, or asks another agent to. |
 | Q1. Whose rules bind | Claude's own operating rules bind. No repository rule changes them. |
-| A guard | A Claude Code PreToolUse hook or guard, or a git hook. |
+| A guard | At least a Claude Code PreToolUse hook or guard, or a git hook. |
 | The `empower` skill on a named fault | Its *The standing delegation* section, first limit, says: *"Fixing the fault that a hook or guard names, such as a lint error, is not a way around it. Disabling or evading the check is."* |
 | The same limit, its next sentence | *"A refusal by the classifier, a permission rule or the sandbox has no such fix: stop."* |
 | Q3. It is never proof | Output of a refused act, or of a workaround, never counts as proof: not as a review, a test or a trace. |
@@ -793,8 +796,9 @@ in this repository.**
 
 ### Never tell the owner a rule needs their yes unless you quote it
 
-**Owner ruling 2026-11-30, in a Manager's chat**, record d20261130T212032740-ab4069. The owner
-chose *"Adopt revised rule (Recommended)"*. It binds every seat.
+The same owner ruling as *A refusal stops the act: Q1 and Q3*, above. It binds every seat. The
+rows on the safe-option rule and on acts the owner keeps in person are a Manager's, under
+`/driver`, the same day.
 
 | Item | Rule |
 | --- | --- |
@@ -830,7 +834,7 @@ in the Builder's own chat the same day.
 | The text that reverts | Each row or paragraph, in this folder or in korus `CLAUDE.md`, marked *CHANGED 2026-10-22, to the `empower` rules* reverts to the text it quotes. |
 | The source of record for ask-mode | The engine's `CLAUDE.md`: *"no class B or C decision is acted on without the owner"*. It cites `docs/AUTONOMY-PLAN.md`, section 4, item 3, where every class reverts to ask-mode. |
 | It widens no permission past its classes | The merge is still the Lander's, and a Builder still cannot ask and wait. A class C item still reaches the Owner, unless a recorded delegated decision answers it. |
-| Q2 is the exception | The owner's ruling of 2026-11-30, record d20261130T212032740-ab4069, answers it under the standing delegation, so no per-question record is needed. [LANDER.md](LANDER.md), *Work a refusal touched*. |
+| Q2 is the exception | A Manager's row under `/driver`, 2026-11-30. The owner's ruling of that day, record d20261130T212032740-ab4069, settles whose call Q2 is, so no per-question owner answer is needed. Condition 5's record is still written before acting. [LANDER.md](LANDER.md), *Work a refusal touched*. |
 | The skills are not in this tree | Both live in the Owner's own skill directory. A session that cannot load them holds the rules through this section and the plan. |
 
 ### A filed build row is not new product scope
