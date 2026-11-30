@@ -164,8 +164,8 @@ result and requires it be reported, so "nothing found" and "nothing said" are di
 
 ### Record prose: every fix counts toward the cap
 
-Owner approval 2026-11-29 US Central (2026-11-30 UTC), from the vault PR 3102 process review. The
-drafting Manager wrote the text.
+Owner approval 2026-11-29 US Central (2026-11-30 UTC), from the vault PR 3102 process review, given
+in the drafting Manager's chat, session `ba5b4c06`. That Manager wrote the text.
 
 This covers ASVS record prose and field values, counted per item and per cell, across every PR
 that touches that cell for that item.
