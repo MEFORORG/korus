@@ -435,6 +435,10 @@ handoff, and at least two routes work.** A shell redirect works, measured separa
 **Write your handoff. If one route refuses, take the other and report what you saw** -- every
 narrowing here came from a seat reporting a refusal precisely.
 
+**SUPERSEDED FOR FUTURE CASES by the owner's ruling of 2026-11-30**, record
+d20261130T212032740-ab4069, wherever "take the other" means getting a refused act's result another
+way. A refusal stops the act. [LANDER.md](LANDER.md), *Work a refusal touched*, holds it as Q1.
+
 ### 3c. Content passed as a command argument loses doubled backslashes; content written by `Write` does not
 
 **Measured 2026-08-28 WITH THE INPUT COUNTED**, which is what three earlier attempts lacked. **9

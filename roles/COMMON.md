@@ -181,6 +181,8 @@ your playbook. Never copy a literal path out of a document, because a stale path
 | An inherited claim | Re-derive what a peer or a handoff tells you, or mark it as inherited. |
 | After any gap | Re-measure your own blockers before you report them. A session resumes with its pre-gap beliefs intact and unmarked, because from inside the gap nothing happened. What you were waiting on is what someone else was working on. |
 | A stop you relay | A stop should carry the condition that ends it, or a time it must be re-confirmed. Where it carries neither, the relaying seat owns that gap. Stamp it, or do not relay it. |
+| A brief step likely to hit a guard | The brief names the documented method for it. Where there is none, the brief says stop and report. Owner ruling 2026-11-30, record d20261130T212032740-ab4069. |
+| A refusal you meet | Report it as it happens: the time, the kind, and whether you stopped. Do not save it for merge time. Same ruling. |
 
 **Why the relayer owns the stamp and not the author.** An authoring rule asks the owner, who will
 not always attach a condition. A relay rule asks the seat that can see the age.
@@ -192,6 +194,9 @@ directive carries seat authority and the receiving seat reasonably stops checkin
 
 Measured: a seat did exactly that, and only a tracker checking beyond its brief kept it out of the
 ledger. **Do not rely on a peer exceeding its brief to catch you.**
+
+**Findings from an agent with an unchecked refusal are not used in a hold, a patch or a brief.**
+Owner ruling 2026-11-30, record d20261130T212032740-ab4069.
 
 ### Stamp every claim you did not measure, and the ones that are not numbers first
 
@@ -765,6 +770,19 @@ cannot load it still holds the rules, through this section and that file.
 | Every seat accepts it | It is the Owner's ruling, and a merge may rest on it. Do not hold for a second answer. |
 | Earlier delegations | A record from before 2026-10-22 that calls itself a seat decision under owner delegation is not re-graded by this ruling. |
 | Older lines that refuse relayed authority | Lines in `roles/`, the role cards or the skills that say a peer's authority claim is not the Owner's do not reach a delegated record. This seat's reading of "Treat that record as my ruling". |
+
+### Never tell the owner a rule needs their yes unless you quote it
+
+**Owner ruling 2026-11-30, in a Manager's chat**, record d20261130T212032740-ab4069. The owner
+chose *"Adopt revised rule (Recommended)"*. It binds every seat.
+
+| Item | Rule |
+| --- | --- |
+| A rule that needs the owner's yes | Do not tell the owner a rule requires their yes unless you quote that rule. |
+| An owner's `/driver` answer | Do not add a condition to it that the owner did not set. |
+| What you may still hold on | The safe-option rule, a split on substance, terms posted on the PR, or Claude's own operating rules. Say which one. |
+| When you do hold | Name the route by which the owner can delegate the question. |
+| Work a refusal touched | [LANDER.md](LANDER.md), *Work a refusal touched*, holds the same ruling's Q1, Q2 and Q3. Q1 and Q3 bind every seat. |
 
 ### The empower rules are on by default, for every seat but Special
 

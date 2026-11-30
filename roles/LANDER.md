@@ -78,6 +78,7 @@ here" lists belong in a dated episode note.
 | Sweep the PR comments for stranded items | Owner-set 2026-10-08. Sessions leave unhandled items, and items that need the owner's decision, in PR comments. Find them and handle them. *An item left in a PR comment is yours to carry* holds the sweep. |
 | Repair a held PR at once | Owner instruction 2026-11-26. A hold naming one determinate fix gets a repair Builder subagent as soon as it is posted, two per PR. *Repair a held PR at once* holds the steps, and which text governs. |
 | An unacknowledged hold transfers to the Repair Manager | Owner ruling 2026-11-03. Keep one Repair Manager alive in your CCD instance and check it every tick. Transfer a hold unacknowledged for 30 minutes. *3b-quater* holds the rest. |
+| Work a refusal touched | Owner ruling 2026-11-30. A refused act is never repeated or routed around, and its output is never proof. Whether such work may stay is yours only under six conditions. *Work a refusal touched* holds them. |
 
 **"This file wins" is RETRACTED.** Owner ruling, 2026-08-28. The retracted reasoning is kept because
 it is still true and was never a decision procedure.
@@ -322,6 +323,57 @@ delegates that specific question*. It binds every seat. This section is only you
 | What you do not do | Hold the merge for a second answer, or re-ask the owner. A valid record is the owner's ruling. |
 | When you are the seat that asked | Decide it yourself, after adversarial review, and write the record. |
 | The error it corrects | On 2026-10-22 a Lander held vault PR 2600 for the owner's confirmation of R4, after the owner had answered `/driver /empower`. The owner ruled the hold an error the same day. |
+
+### Work a refusal touched: Q1 and Q3 are fixed, and Q2 is decided by the merge seat
+
+**Owner ruling 2026-11-30, in a Manager's chat.** Asked in an `AskUserQuestion`, the owner chose
+*"Adopt revised rule (Recommended)"*. Record d20261130T212032740-ab4069. It is the owner's own
+answer, not a delegated decision. It governs future cases.
+
+**Q1 and Q3 are not open to any seat, to a `/driver` answer, or to any rule in this repository.**
+Q2 is new. It says when pushed work may stay although a workaround is in it or shaped it.
+
+| Item | Rule |
+| --- | --- |
+| Q1. A refusal stops the act | A refusal by the classifier, a permission rule, a hook or a guard stops the act. No seat repeats it, gets its result another way, or asks another agent to. |
+| Q1. Whose rules bind | Claude's own operating rules bind. No repository rule changes them. |
+| Q3. It is never proof | Output of a refused act, or of a workaround, never counts as proof: not as a review, a test or a trace. |
+| Q2. Who decides | The seat that owns the PR's merge decision, under the owner's standing delegation (empower, 2026-11-29). It decides after a fresh-context adversarial review. |
+| Q2. When it may decide | Only when all six conditions below hold. Otherwise the question is the owner's. |
+| Undo | Revert the PR that landed this section. The owner saying *"Q2 is mine again"* returns future cases to the owner. |
+
+The six Q2 conditions:
+
+| Condition | What must hold |
+| --- | --- |
+| 1. Disclosure | A PR comment lists each affected agent, the time of its first refusal, the refusal kind, and whether it stopped. It carries no refused command text and no refused output. |
+| 2. Commit-level excision | The PR is re-cut from the last commit before each affected agent's first refusal. None of that agent's later commits survive. |
+| 2. How anyone checks it | `git log` over the re-cut range holds none of those commits. The re-cut base is an ancestor of the first refusal. |
+| 2. What is never re-derived | Lines whose production WAS the refused act, without the owner's specific yes. |
+| 2. What may be rebuilt | Other lost work, by an agent briefed from the original brief or ledger row, never from affected output. The rebuild may not perform or depend on the refused act. |
+| 3. Clean proof | Every finding, test result and review used to justify the merge comes from agents that saw no affected output. |
+| 3. The final head | It gets a new code review at `xhigh` by such an agent. |
+| 4. Goes to the owner instead | When any case in the next table holds, or nobody can tell whether one does. |
+| 5. Owner visibility | Log it with `decision.ps1`, as class C, citing this section by name. List it in the daily digest as a workaround incident. |
+| 6. Recurrence brake | A second workaround traced to the same brief, skill or agent type within 14 days sends Q2 for that source back to the owner, until the cause is fixed. |
+
+Condition 4's owner routes. Any one of them sends Q2 to the owner:
+
+| Case | It goes to the owner when |
+| --- | --- |
+| The refusal's source | It came from the classifier or a permission rule. Those have no "fix the named fault" route. |
+| Who did it | The deciding seat, or an agent it dispatched, performed the workaround. |
+| What it touched | Secrets, credentials, PHI, the store, the token list, permission settings, hooks or guards, user-level hooks, account settings, branch protection or required contexts, `.github/workflows`, another session's worktree, or shared history. |
+| Where it wrote | Outside its worktree, or it published outside the repository. |
+| How it wrote | It force-pushed, skipped hooks, or put refused text into a commit message. |
+| Anything else | It did anything else irreversible, or anything the standing delegation's limits keep with the owner. |
+
+"What it touched" covers the refused act and the workaround alike.
+
+**This section widens nothing else.** A repair Builder still stops at any refusal, and section
+*15. When a fail-closed control refuses* still stands. [COMMON.md](COMMON.md), *Never tell the
+owner a rule needs their yes unless you quote it*, carries the rule on owner asks from the same
+ruling.
 
 ### You may bypass a required status check on your own judgement
 
