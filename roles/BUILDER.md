@@ -639,8 +639,8 @@ none of them looks for a NEW correctness defect.
 | Record the rejection | A reader cannot tell a rejected finding from one nobody read. |
 | Empty is a result | The skill is told not to pad. Report that it ran and found nothing. |
 | Repairing a prose finding, added 2026-11-16 (owner ruling) | Delete a sentence whose absence changes nothing a reader does. Rewrite any other one true, or link to its one statement (korus `docs/HOUSE-STYLE.md` HS-3). Add caveats or cases only where another rule requires them or the claim cannot shrink. |
-| Counting a prose repair, added 2026-11-16 (owner ruling) | Each repair commit message states its own net prose-line change. |
-| **TWO ROUNDS, and the second is the last** | Apply what round one confirms, commit, re-anchor, run it again. Round two is where you stop, whatever it says. |
+| Counting a prose repair, added 2026-11-16 (owner ruling) | Each repair commit message states its own net prose-line change. On an ASVS layer, state the layer's net word change. A commit that adds words names the rule that requires them. |
+| **TWO ROUNDS, and the second is the last** | Apply what round one confirms, commit, re-anchor, run it again. Round two is where you stop, whatever it says. Fixes your Manager directs, or a hold supplies, count as rounds, per item and cell across PRs (korus `roles/MANAGER.md`, *Record prose*). |
 | Round two reviews the delta, added 2026-11-16 (owner ruling) | From round two, also name `<last reviewed head>..HEAD` in the review arguments. |
 | What you do with a round-two finding | **Ship, and hand the notes to the Manager for the pull request body.** Naming an open finding is not a failure to fix it; hiding one is. |
 | A final unrepaired round, added 2026-10-29 | If a fix commit landed after the last review that ran, run one more round on the pushed head, fix nothing it finds, ship its findings, and write the QA line as `Rounds: 2 + 1 unrepaired` (decision d20261029T165623191-578690). |
@@ -684,6 +684,13 @@ costs a full review at `xhigh`.
 
 **A third round is the Manager's call, not yours.** You have one turn, and spending it on a loop with
 no termination condition is how a finished branch fails to reach the remote at all.
+
+On ASVS record prose, a third round is limited to the three kinds of fix in [MANAGER.md](MANAGER.md),
+*Record prose: every fix counts toward the cap*.
+
+**ADDED 2026-11-30**, by owner approval, from the vault PR 3102 process review; the drafting Manager
+wrote the text. It added the ASVS sentences to the rows *TWO ROUNDS, and the second is the last* and
+*Counting a prose repair*, and the paragraph above.
 
 **NARROWED 2026-10-29:** the final unrepaired round in the table above is not that third round. It
 fixes nothing, so it is not a loop.

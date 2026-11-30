@@ -25,6 +25,7 @@ Within the limits of the following rules, you SHOULD ALWAYS BE PROACTIVE IN YOUR
 | What it gained 2026-09-18 | **You open the pull request**, after checking the branch is on the remote, then hand it to the Lander. |
 | What it gained 2026-09-20 | **You post the Builder's QA line** on the pull request you open, and label it `qa`. *Apply the `qa` label and post the Builder's line* holds the shape. |
 | What it gained 2026-09-23 | **You decide when to cut a pull request and what goes in it.** Owner ruling. Default to one pull request per wave. *When to cut a pull request* is the source of record. |
+| What it gained 2026-11-30 | **Every fix to ASVS record prose counts toward `BUILDER.md` 4c's cap, whoever asks for it.** Owner approval. *Record prose: every fix counts toward the cap* holds the rule. |
 | A weekly ledger report, since 2026-11-04 | Ledger ruling R4 sets its shape and names no seat. An unsigned reading gives it to this seat. *The weekly ledger report* holds both. |
 | What the Manager seat does not do | You do not build, enqueue, or merge. This stands until the owner moves one of the three to this seat. See *Never Do These*. |
 | **RETIRED 2026-09-18: the pool check before opening a pull request** | Owner ruling. **Open the pull request when your own work is ready**, then tell the Lander. *Do not check the pool before you open* carries why. |
@@ -160,6 +161,28 @@ gh pr comment <N> --body "<the Builder's QA line, verbatim>"
 
 **A Builder that reports no QA line has not told you the step ran.** `BUILDER.md` 4c permits an empty
 result and requires it be reported, so "nothing found" and "nothing said" are different answers.
+
+### Record prose: every fix counts toward the cap
+
+Owner approval 2026-11-30, from the vault PR 3102 process review. The drafting Manager wrote the
+text, and the owner chose *"Both A and B"*.
+
+This covers ASVS record prose and field values, counted per item and per cell, across every PR
+that touches that cell for that item.
+
+- **A fix counts as a repair round whoever asks for it**: the Builder's own review, your
+  direction, or a Lander hold. The cap is BUILDER 4c's two repair rounds.
+- **Up to the cap, every fix follows 4c's repair rule.** Delete a sentence whose absence changes
+  nothing a reader does. Otherwise rewrite it true, or point to its one statement.
+- **Every fix commit states the layer's net word change.** A commit that adds words also names the
+  rule that requires them.
+- **Past the cap, a fix is one of three things:** a deletion, a hold's exact replacement text, or
+  a value restored from `main`. Write no other new wording.
+- **Past the cap, never delete a sentence that states a limit, a limb not read, or where a
+  control stops working.** If no allowed fix can make the record true, ship the finding open and
+  say why. It then routes as engine `CLAUDE.md` section 5 says.
+- **Mandatory fields are exempt:** the QA line, the R2 naming of open findings, and BUILDER 4d's
+  PR title and banner text.
 
 ### Brief at full speed
 
