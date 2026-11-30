@@ -858,8 +858,9 @@ The resolution is still the Builder's, never yours.
 d20261130T212032740-ab4069. The rebuild above, and the spawn route below, get a gate-refused
 merge's result another way. Q1 in [COMMON.md](COMMON.md), *A refusal stops the act: Q1 and Q3*.
 
-A fix changes the act so the named fault is gone. Running the same act somewhere else, another way,
-or through another agent or worktree is another route.
+A Manager's test under `/driver`, 2026-11-30, which COMMON holds: a fix changes the act so the
+named fault is gone. Running the same act somewhere else, another way, or through another agent
+or worktree is another route.
 
 Where the named fault is where the act runs, moving the act is another route, not a fix.
 

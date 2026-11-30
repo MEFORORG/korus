@@ -781,9 +781,9 @@ cannot load it still holds the rules, through this section and that file.
 chose *"Adopt revised rule (Recommended)"*. The same day, a Manager decided under `/driver` the
 guard row and the two rows on the test of a fix.
 
-The quoted skill rows, and the two rows after them, restate the `empower` skill's first limit,
-owner-approved text (owner ruling 2026-11-30, record d20261130T212032740-ab4069). That limit
-lists the sandbox.
+The quoted skill rows, *Q1, read with that quote* and *What is not that route* restate the
+`empower` skill's first limit, owner-approved text (owner ruling 2026-11-30, record
+d20261130T212032740-ab4069). That limit lists the sandbox, which Q1 names.
 
 **Q1 and Q3 bind every seat, and are not open to any seat, to a `/driver` answer, or to any rule
 in this repository.**
