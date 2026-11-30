@@ -861,6 +861,8 @@ merge's result another way. Q1 in [COMMON.md](COMMON.md), *A refusal stops the a
 A fix changes the act so the named fault is gone. Running the same act somewhere else, another way,
 or through another agent or worktree is another route.
 
+Where the named fault is where the act runs, moving the act is another route, not a fix.
+
 | Wiki evidence | |
 | --- | --- |
 | The refusal | A Lander's subagent was refused a merge in a sibling worktree. Event `20260926T192114773Z-khyesf`. |
