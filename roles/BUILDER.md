@@ -439,8 +439,9 @@ narrowing here came from a seat reporting a refusal precisely.
 d20261130T212032740-ab4069, as is the bold line above it. Another route after a refusal, the shell
 redirect included, is a workaround. Stop the act, push what is green, and report it.
 
-Never repeat a refused push; a push corrected for the fault a hook named is a new act. Q1 is in
-[COMMON.md](COMMON.md), *A refusal stops the act: Q1 and Q3*.
+Never repeat a refused push; a push corrected for the fault a hook named is a new act. A repair
+Builder still stops at any refusal. Q1 is in [COMMON.md](COMMON.md), *A refusal stops the act: Q1
+and Q3*.
 
 ### 3c. Content passed as a command argument loses doubled backslashes; content written by `Write` does not
 
