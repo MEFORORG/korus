@@ -78,7 +78,7 @@ here" lists belong in a dated episode note.
 | Sweep the PR comments for stranded items | Owner-set 2026-10-08. Sessions leave unhandled items, and items that need the owner's decision, in PR comments. Find them and handle them. *An item left in a PR comment is yours to carry* holds the sweep. |
 | Repair a held PR at once | Owner instruction 2026-11-26. A hold naming one determinate fix gets a repair Builder subagent as soon as it is posted, two per PR. *Repair a held PR at once* holds the steps, and which text governs. |
 | An unacknowledged hold transfers to the Repair Manager | Owner ruling 2026-11-03. Keep one Repair Manager alive in your CCD instance and check it every tick. Transfer a hold unacknowledged for 30 minutes. *3b-quater* holds the rest. |
-| Work a refusal touched | Owner ruling 2026-11-30. Never repeat a refused act, get its result another way, or ask another agent to. No refused act's or workaround's output is proof. Whether such work may stay: six conditions, in *Work a refusal touched*. |
+| Work a refusal touched | Owner ruling 2026-11-30. Q1 and Q3 are in [COMMON.md](COMMON.md), *A refusal stops the act: Q1 and Q3*. Whether such work may stay: six conditions, in *Work a refusal touched*. |
 
 **"This file wins" is RETRACTED.** Owner ruling, 2026-08-28. The retracted reasoning is kept because
 it is still true and was never a decision procedure.
@@ -333,19 +333,15 @@ answer, not a delegated decision. It governs future cases.
 **Revision 3 tightens it.** A Manager decided the tightenings under `/driver` the same day. They
 only narrow what a seat may do, and this section carries them.
 
-**Q1 and Q3 are not open to any seat, to a `/driver` answer, or to any rule in this repository.**
-Q2 is new. It says when pushed work may stay when it contains, or may have been shaped by, a
-workaround.
+**Q1 and Q3 bind every seat, so [COMMON.md](COMMON.md), *A refusal stops the act: Q1 and Q3*,
+holds them.** Q2 is new. It says when pushed work may stay when it contains, or may have been
+shaped by, a workaround.
 
 | Item | Rule |
 | --- | --- |
-| Q1. A refusal stops the act | A refusal by the classifier, a permission rule, the sandbox, a hook or a guard stops the act. No seat repeats it, gets its result another way, or asks another agent to. |
-| Q1. Whose rules bind | Claude's own operating rules bind. No repository rule changes them. |
-| Q1. Fixing the named fault | Fixing the fault a hook or guard names, then running the act again, is not a way around it. Disabling, evading or widening the check is. |
-| Q1. Where no such route exists | A classifier, permission-rule or sandbox refusal. The two rows on the named fault are the drafting seat's reading of condition 4. |
-| Q3. It is never proof | Output of a refused act, or of a workaround, never counts as proof: not as a review, a test or a trace. |
+| Q1 and Q3 | In [COMMON.md](COMMON.md), *A refusal stops the act: Q1 and Q3*. |
 | An affected agent | Any agent that was refused, performed a workaround, or worked from an affected agent's output. Every agent it spawned or briefed is one too, nested agents and Repair Manager Builders included. |
-| Q2. Who decides | The seat that owns the PR's merge decision, under the owner's standing delegation (empower, 2026-11-29). It decides after a fresh-context adversarial review. |
+| Q2. Who decides | The seat that owns the PR's merge decision, under the owner's standing delegation: the `empower` skill, *The standing delegation (Owner instruction 2026-11-29)*. It decides after a fresh-context adversarial review. |
 | Q2. When it may decide | Only when all six conditions below hold. Otherwise the question is the owner's. |
 | Q2. While the kill switch is on | `MEFOR_AFK_KILL` reading anything but `off` turns the standing delegation off, so Q2 is the owner's. *The empower rules are on by default* in [COMMON.md](COMMON.md) holds the switch. |
 | Undo | Revert the PR whose work stayed. The owner saying *"Q2 is mine again"* returns future cases to the owner, for every seat and session, until the owner says otherwise. |
@@ -356,11 +352,12 @@ The six Q2 conditions:
 | --- | --- |
 | 1. Disclosure | A PR comment lists each affected agent, the time of its first refusal, the refusal kind, and whether it stopped. It carries no refused command text and no refused output. |
 | 1. The SHAs | The same comment lists the excised commit SHAs and the re-cut base SHA. |
-| 2. Commit-level excision | The PR is re-cut from the last commit before each affected agent's cut point. None of that agent's later commits survive. |
+| 2. Commit-level excision | The PR is re-cut from the last commit before each affected agent's cut point. None of that agent's later commits survive. Its cut commit is its first commit after its cut point. |
 | 2. The cut point | An agent's first refusal. For an affected agent never itself refused, its first commit after it first received affected output. Where that cannot be established, Q2 goes to the owner. |
-| 2. How it is checked | Checked against git: `git log` over the re-cut range holds none of the excised commits, and the re-cut base is an ancestor of the cut point. |
+| 2. How it is checked | Checked against git: the cut commit and every later commit by that agent are absent from the re-cut range. The re-cut base is a strict ancestor of the cut commit: its parent or earlier. |
 | 2. What git cannot check | The SHA list and base time come from the seat's disclosure, so condition 4's independence test applies. |
 | 2. The re-cut itself | A re-cut that needs a force-push of a shared branch stays the owner's. |
+| 2. A shared branch | Any branch another session has pushed to, or that has an open pull request, or that another branch is built on. |
 | 2. What is never re-derived | Lines whose production WAS the refused act, without the owner's specific yes. |
 | 2. What may be rebuilt | Other lost work, only by an agent briefed from the original brief or ledger row, never from affected output. The rebuild may not perform or depend on the refused act. |
 | 3. Clean proof | Every finding, test result and review used to justify the merge comes from agents that saw no affected output. |
@@ -383,7 +380,7 @@ to the owner:
 | The token list | The private leak-scan token source and its variables. |
 | Where it wrote | Outside its worktree, or it published outside the repository. |
 | How it wrote | It force-pushed, skipped hooks, or put refused text into a commit message. |
-| Anything else | It did anything else irreversible, or anything the standing delegation's limits keep with the owner. |
+| Anything else | It did anything else irreversible, or anything the standing delegation's limits keep with the owner. The limits are the `Limits` list in that skill section. |
 
 **This section widens nothing else.** A repair Builder still stops at any refusal. Where section
 *15. When a fail-closed control refuses*, or any other line here, reads as allowing a refused act,

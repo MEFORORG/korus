@@ -436,9 +436,10 @@ handoff, and at least two routes work.** A shell redirect works, measured separa
 narrowing here came from a seat reporting a refusal precisely.
 
 **SUPERSEDED FOR FUTURE CASES by the owner's ruling of 2026-11-30**, record
-d20261130T212032740-ab4069, and so is the bold line above it. Another route after a refusal, the
-shell redirect included, is a workaround. Stop the act, push what is green, and report it.
-[LANDER.md](LANDER.md) Q1.
+d20261130T212032740-ab4069, as is the bold line above it. Another route after a refusal, the shell
+redirect included, is a workaround. Stop the act, push what is green, and report it.
+
+Never a push that was refused; that push stops under Q1, in [COMMON.md](COMMON.md).
 
 ### 3c. Content passed as a command argument loses doubled backslashes; content written by `Write` does not
 
