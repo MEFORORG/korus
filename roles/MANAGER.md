@@ -862,9 +862,7 @@ A Manager's test under `/driver`, 2026-11-30, which COMMON holds: a fix changes 
 named fault is gone. Running the same act somewhere else, another way, or through another agent
 or worktree is another route.
 
-Where the named fault is where the act runs (its worktree, directory or repository), moving the act
-is another route, not a fix. The exception is when the refusing hook or guard itself prints that
-move as its remedy. Then take exactly the printed route and nothing wider.
+Where the named fault is where the act runs, moving the act is another route, not a fix.
 
 | Wiki evidence | |
 | --- | --- |
