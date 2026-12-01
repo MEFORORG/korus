@@ -435,12 +435,12 @@ handoff, and at least two routes work.** A shell redirect works, measured separa
 **Write your handoff. If one route refuses, take the other and report what you saw** -- every
 narrowing here came from a seat reporting a refusal precisely.
 
-**SUPERSEDED FOR FUTURE CASES by the owner's ruling of 2026-11-30**, record
+**SUPERSEDED by the owner's ruling of 2026-11-30**, record
 d20261130T212032740-ab4069, as is the bold line above it. Another route after a refusal, the shell
 redirect included, is a workaround. Stop the act, push what is green, and report it.
 
-Only Q2 of that ruling is limited to future cases. Q1 is unchanged and binds every case. The
-owner's one exception is [COMMON.md](COMMON.md), *The worktree guard's own route*.
+Only Q2 of that ruling is limited to future cases. Q1 and Q3 are unchanged and bind every case.
+The worktree guard's own route is in [COMMON.md](COMMON.md), *The worktree guard's own route*.
 
 Never repeat a refused push; a push corrected for the fault a hook named is a new act. A repair
 Builder still stops at any refusal. Q1 is in [COMMON.md](COMMON.md), *A refusal stops the act: Q1

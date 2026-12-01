@@ -804,7 +804,7 @@ rule.** They bind even when the kill switch turns the standing delegation off.
 | The worktree guard's own route | When the worktree guard refuses an act and its message tells the agent to make its own worktree and try there, the agent may do exactly that. |
 | Which rows it is an exception to | *The test of a fix* and *The test, where the fault is the place*. |
 | What that route covers | Nothing else. Not any other refusal, nor a message that does not give that route. It allows no different route or place, no other agent, and no change to the check. |
-| Whose rule that is | The owner's, not a `/driver` decision: owner rulings of 2026-12-01, records d20261201T015508328-0a24ac and d20261201T015528994-7ae4c4. A repair Builder still stops at any refusal. |
+| Whose rule that is | The owner's, not a `/driver` decision: owner rulings of 2026-12-01 UTC, records d20261201T015508328-0a24ac and d20261201T015528994-7ae4c4. A repair Builder still stops at any refusal. |
 | Q3. It is never proof | Output of a refused act, or of a workaround, never counts as proof: not as a review, a test or a trace. |
 | Q2 | When work a refusal touched may stay is in [LANDER.md](LANDER.md), *Work a refusal touched*. |
 
@@ -820,9 +820,9 @@ rows on the safe-option rule and on acts the owner keeps in person are a Manager
 | An owner's `/driver` answer | Do not add a condition to it that the owner did not set. |
 | What you may still hold on | The safe-option rule, a split on substance, terms posted on the PR, or Claude's own operating rules. Say which one. |
 | The safe-option rule | The `empower` skill's class C bullet *When review splits only on whose call it is*. A split on substance is that skill's *The standing delegation*, step 3. |
-| When you do hold | Name the route by which the owner can delegate the question. This drops none of the other limits, and opens no refusal. |
-| A hold with no delegation route | A refusal, and the limit on permission settings and safety checks, have no delegation route, so name none for them. |
-| A refusal | Say only that the first limit leaves it to the owner's specific yes. |
+| When you do hold | Name the route by which the owner can delegate the question. This drops none of the `empower` skill's other limits, and opens no refusal. |
+| A hold with no delegation route | A refusal, and the limit on Claude's own permission settings and safety checks, have no delegation route, so name none for them. |
+| A refusal | Say only that the `empower` skill's first limit leaves it to the owner's specific yes. |
 | A hold under Claude's own operating rules | Name the owner's specific yes where one exists, and no route where none exists. |
 | Never for these | Never name `/driver` or `/empower` for a refusal, the safety-settings limit, or a hold under Claude's own operating rules. |
 | An act the owner keeps in person | A hold on one names *the Owner in person*, never a delegation route. *An Owner answer of /driver or /empower delegates that specific question* lists those acts. |

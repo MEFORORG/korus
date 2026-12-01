@@ -354,6 +354,7 @@ The six Q2 conditions:
 | Condition | What must hold |
 | --- | --- |
 | 1. Disclosure | A PR comment lists each affected agent, the time of its first refusal, the refusal kind, and whether it stopped. It carries no refused command text and no refused output. |
+| 1. An agent never refused | Its "first refusal" here is the first time it received or produced affected output. |
 | 1. The SHAs | The same comment lists the excised commit SHAs, each affected agent's cut commit or that it has none, and the re-cut base SHA. |
 | 1. Who made which commit | The same comment lists the commits each affected agent made. |
 | 2. Commit-level excision | The PR is re-cut from the last commit before each affected agent's cut point. None of that agent's later commits survive. |
@@ -400,7 +401,7 @@ Q1 wins.
 
 The owner's exception in [COMMON.md](COMMON.md), *The worktree guard's own route*, still applies.
 
-*Owner ruling anf3x2* is RETIRED by the owner (2026-12-01, record d20261201T015528994-7ae4c4).
+*Owner ruling anf3x2* is RETIRED by the owner (2026-12-01 UTC, record d20261201T015528994-7ae4c4).
 After the worktree gate refuses `git merge`, a seat does not build the merge another way. It stops
 and reports the refusal, unless the worktree guard's own route applies.
 
@@ -1931,14 +1932,21 @@ routing consequence of both, and it is invisible until a worker hits it.
 | When no worktree can be checked out | Build the commit with plumbing: `read-tree` into a temp index, `update-index`, `commit-tree`, push the resulting sha. It touches no working tree at all, so it cannot cause the collision the gate exists to prevent. |
 | The condition that keeps plumbing honest | State that you did so, and run by hand the checks pre-commit would have run. |
 | The scope limit on that escape | **It is sanctioned only while the content is YOURS.** On another seat's branch you cannot run their gates for them, and the same commands there become routing around a control. **WIDENED 2026-10-20, by owner rulings:** see *Owner ruling anf3x2*, below. |
+| That widening is RETIRED | With *Owner ruling anf3x2*, by the owner, 2026-12-01 UTC. |
 | Then hand it over STATED, not executed | Name the conflicting file, name the resolution, and say a seat with a working tree is needed. |
 | **NARROWED 2026-09-21.** That row is the last resort, not the first move | A CONTENT conflict is yours: cut a worktree and resolve it. Section *4c-quinquies*. Hand over only where you genuinely cannot reach the branch. |
 | Measured 2026-08-22 | A lander blocked by the worktree gate on two peer branches left a two-minute keep-both-sides resolution written out for whoever could reach the branch. That is a routing act, not a refusal. |
 | The exception to the scope limit above, by *Owner ruling anf3x2* | A plumbing merge commit on another seat's branch. The block below holds its scope and its proof. Any other plumbing on another seat's branch is still handed over stated. |
-| That exception is RETIRED | By the owner, 2026-12-01, record d20261201T015528994-7ae4c4. The row above is kept as history; the block below says what a seat does now. |
+| That exception is RETIRED | By the owner, 2026-12-01 UTC, record d20261201T015528994-7ae4c4. The row above is kept as history; the block below says what a seat does now. |
 
-**Owner ruling anf3x2.** Owner ruling 2026-10-10 (anf3x2), confirmed and its proof set by owner
-ruling 2026-10-20. The record is wiki event `20261010T010851106Z-anf3x2`, key
+**RETIRED by the owner, 2026-12-01 UTC**, record d20261201T015528994-7ae4c4: asked whether this
+ruling still applies, the owner answered *"No"*. The text below is kept as history.
+
+After the worktree gate refuses `git merge`, a seat stops and reports the refusal, unless the
+worktree guard's own route in [COMMON.md](COMMON.md) applies.
+
+**Owner ruling anf3x2 (RETIRED).** Owner ruling 2026-10-10 (anf3x2), confirmed and its proof set
+by owner ruling 2026-10-20. The record is wiki event `20261010T010851106Z-anf3x2`, key
 `coord/merge/plumbing-after-worktree-gate`, on vault `main`.
 
 After the worktree gate refuses `git merge`, a merge commit built with `merge-tree` then
@@ -1952,12 +1960,6 @@ The proof has three parts, and each is required:
 
 This playbook records the ruling for the Lander, and recording it here grants no other seat anything.
 A Builder whose gate refuses still stops and reports.
-
-**RETIRED by the owner, 2026-12-01**, record d20261201T015528994-7ae4c4: asked whether this
-ruling still applies, the owner answered *"No"*. The text above is kept as history.
-
-After the worktree gate refuses `git merge`, a seat stops and reports the refusal, unless the
-worktree guard's own route in [COMMON.md](COMMON.md) applies.
 
 ### 7c. The BACKLOG tail is a serialization point, and so is the ADR index
 
