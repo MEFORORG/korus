@@ -104,6 +104,10 @@
     - label: Worker brief
       title: "Brief a worker session"
       path: /WORKER-BRIEF.html
+    # AFTER the worker brief, because its brief lines are written to be pasted into one.
+    - label: Refusals
+      title: "Refusals: what gets refused, and what to do instead"
+      path: /REFUSALS.html
     - label: Worktrees
       title: Worktrees
       path: /WORKTREES.html
