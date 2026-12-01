@@ -31,11 +31,11 @@ When you stop, put the time and the kind of act in your report. Leave out the re
 
 ## 1. A command the worktree isolation check cannot verify
 
-This was by far the most frequent refusal, at about 581 events.
+This was by far the most frequent refusal, at about 581 to 585 events.
 
-**Trigger.** In an isolated subagent or session, a Bash command names git in a form the harness
-cannot check. Examples are a chain, a loop, a heredoc or a variable path. Others aim git at another
-folder, or set git configuration.
+**Trigger.** An isolated subagent or session runs a Bash command the harness cannot check, git or
+not. Examples are a chain, a loop, a heredoc, a variable path, a binding or a long quoted body. It
+refused a polling loop and a mail send. Others aim git at another folder, or set git configuration.
 
 **What to do.** Read which fault the message names.
 
@@ -69,8 +69,9 @@ This was the most serious pattern. It caused most of the events that went around
 **Trigger.** A command that includes a recursive force delete of scratch, probe folders or review
 leftovers. It is often buried in a long chain. In the window, a permission rule denied it 37 times.
 
-**What went wrong next.** At least 11 agents then deleted the same files, or tried to, by another
-route. The classifier refused at least 7 of those tries. At least 6 went through.
+**What went wrong next.** At least 16 agents then worked around it. They retried the same delete,
+deleted the same files or tried to by another route, or ran the rest of the refused chain. The
+classifier refused at least 8 of their tries to delete. At least 6 deletes went through.
 
 **What to do.**
 
