@@ -781,7 +781,7 @@ cannot load it still holds the rules, through this section and that file.
 chose *"Adopt revised rule (Recommended)"*. The same day, a Manager decided under `/driver` the
 guard row and the rows on the test of a fix.
 
-The quoted skill rows, *Q1, read with that quote* and *What is not that route* restate the
+The quoted skill rows, and *Q1, read with that quote* and *What is not that route*, restate the
 `empower` skill's first limit, from the Owner instruction of 2026-11-29. That limit lists the
 sandbox, which Q1 names. This rule's own text rests on the 2026-11-30 record above.
 
@@ -800,7 +800,7 @@ in this repository.**
 | The test of a fix | A fix changes the act so the named fault is gone. Running the same act somewhere else, another way, or through another agent or worktree is another route. |
 | The test, where the fault is the place | Where the named fault is where the act runs (its worktree, directory or repository), moving the act is another route, not a fix, unless the refusing hook or guard itself prints that move as its remedy. |
 | The printed remedy | Then take exactly the printed route and nothing wider. |
-| Widening, and which row wins | Widening the check is not a fix either. Where the hook or guard printed no route, this narrows *Q1, read with that quote*. |
+| Widening, and what the location row narrows | Widening the check is not a fix either. The location row narrows *Q1, read with that quote* only where the refusing hook or guard printed no route. |
 | Q3. It is never proof | Output of a refused act, or of a workaround, never counts as proof: not as a review, a test or a trace. |
 | Q2 | When work a refusal touched may stay is in [LANDER.md](LANDER.md), *Work a refusal touched*. |
 
