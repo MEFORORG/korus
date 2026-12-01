@@ -175,7 +175,7 @@ standing block in a brief all sit under it.
 | State it once | State a load-bearing fact once and link to it. A fact restated in three places is corrected in one. |
 | Every prohibition carries its expiry | Write beside it what would have to become true for it to stop being right, and how to check. A prohibition without one becomes permanent by default. |
 | Retract in place | Keep the wrong version and why it was wrong. Delete the error and the next session re-derives it. |
-| Label the KIND of a hold when you hand one over | A mechanical hold and a hold resting on your own judgment inherit differently. Say which yours is. |
+| Label the KIND of a hold when you hand one over | A mechanical hold and a hold resting on your own judgment inherit differently; say which yours is. A usage hold inherits neither way: it bound only the writing session (owner rule 2026-12-01). |
 | A deliberate hold carries the deferred content verbatim | Not a pointer to it. A pointer into a session's context does not survive the session, and a release condition alone will not reconstruct the text. |
 | An open-blocker list names the party that can move each item | Without that column, a blocker only one idle seat can move renders the same as one any seat can pick up. |
 | Cadence | *When to write a handoff* sets it. Do not restate it here. |
@@ -191,6 +191,14 @@ unowned rebase -- an unlabelled judgment call reads as mechanical and stops bein
 
 Write *"this is a judgment I made and should be re-examined, not inherited"* on the ones that are. A
 blocker recorded only in a handoff is lost when the handoff ages.
+
+**Why a usage hold does not pass.** A usage hold here means HOLD NEW WORK, PROTECT AND WRAP, URGENT
+STOP, the Workflow gate, or a wind-down order given because of usage. The hold stays with the
+session that wrote the handoff.
+
+The work it deferred still passes, as work to do. Label the row `usage hold, not inherited`. The
+successor reads its own usage state fresh, as [COMMON.md](../../../roles/COMMON.md), *The three
+usage states*, says.
 
 **Why the alarming sentence wins.** *"A silent corruption that passes its own gate"* is a better
 story than *"a loud failure you would catch"*, which is why the false version gets written and quoted
