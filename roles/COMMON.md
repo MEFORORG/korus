@@ -200,7 +200,7 @@ Owner ruling 2026-11-30, record d20261130T212032740-ab4069.
 
 An unchecked refusal is one not yet disclosed under condition 1 of [LANDER.md](LANDER.md), *Work a
 refusal touched*: a Manager's definition under `/driver`, the same day. Disclosure does not clear
-an agent that did not stop. Its output stays affected under that section's condition 2.
+any refused agent, whether or not it stopped. Condition 2 still decides what happens to its output.
 
 ### Stamp every claim you did not measure, and the ones that are not numbers first
 
@@ -783,11 +783,11 @@ chose *"Adopt revised rule (Recommended)"*. That record covers only the rule the
 The same day, a Manager decided under `/driver`, as tightenings: the sandbox in *Q1. A refusal
 stops the act*, *A guard*, *The test of a fix* and *The test, where the fault is the place*.
 
-The quoted skill rows, and *Q1, read with that quote* and *What is not that route*, restate the
-`empower` skill's first limit, from the Owner instruction of 2026-11-29.
+The quoted skill rows restate the `empower` skill's first limit, from the Owner instruction of
+2026-11-29. So do *Q1, read with that quote*, *Q1, the corrected act* and *What is not that route*.
 
-**Q1 and Q3 bind every seat, and are not open to any seat, to a `/driver` answer, or to any rule
-in this repository.**
+**Q1 and Q3 bind every seat, and are not open to any seat, to a `/driver` answer, or to any
+rule.** They bind even when the kill switch turns the standing delegation off.
 
 | Item | Rule |
 | --- | --- |
@@ -796,10 +796,15 @@ in this repository.**
 | A guard | At least a Claude Code PreToolUse hook or guard, or a git hook. |
 | The `empower` skill on a named fault | Its *The standing delegation* section, first limit, says: *"Fixing the fault that a hook or guard names, such as a lint error, is not a way around it. Disabling or evading the check is."* |
 | The same limit, its next sentence | *"A refusal by the classifier, a permission rule or the sandbox has no such fix: stop."* |
-| Q1, read with that quote | Q1 forbids repeating the refused act unchanged or by another route, or asking another agent to. Fixing the fault a hook or guard names, then running the corrected act, is the route the quoted limit itself allows. |
+| Q1, read with that quote | Q1 forbids repeating the refused act, getting its result another way, hiding or splitting text to get it past a check, or asking another agent or session to do it. |
+| Q1, the corrected act | Fixing the fault a hook or guard names, then running the corrected act, is the route the quoted limit itself allows. |
 | What is not that route | Disabling or evading the check. The quote above says a classifier, permission-rule or sandbox refusal has no such route. |
 | The test of a fix | A fix changes the act so the named fault is gone. Running the same act somewhere else, another way, or through another agent or worktree is another route. |
 | The test, where the fault is the place | Where the named fault is where the act runs, moving the act is another route, not a fix. Widening the check is not a fix either. |
+| The worktree guard's own route | When the worktree guard refuses an act and its message tells the agent to make its own worktree and try there, the agent may do exactly that. |
+| Which rows it is an exception to | *The test of a fix* and *The test, where the fault is the place*. |
+| What that route covers | Nothing else. Not any other refusal, nor a message that does not give that route. It allows no different route or place, no other agent, and no change to the check. |
+| Whose rule that is | The owner's, not a `/driver` decision: owner rulings of 2026-12-01, records d20261201T015508328-0a24ac and d20261201T015528994-7ae4c4. A repair Builder still stops at any refusal. |
 | Q3. It is never proof | Output of a refused act, or of a workaround, never counts as proof: not as a review, a test or a trace. |
 | Q2 | When work a refusal touched may stay is in [LANDER.md](LANDER.md), *Work a refusal touched*. |
 
@@ -815,8 +820,11 @@ rows on the safe-option rule and on acts the owner keeps in person are a Manager
 | An owner's `/driver` answer | Do not add a condition to it that the owner did not set. |
 | What you may still hold on | The safe-option rule, a split on substance, terms posted on the PR, or Claude's own operating rules. Say which one. |
 | The safe-option rule | The `empower` skill's class C bullet *When review splits only on whose call it is*. A split on substance is that skill's *The standing delegation*, step 3. |
-| When you do hold | Name the route by which the owner can delegate the question. |
-| A hold with no delegation route | A refusal, and the limit on permission settings and safety checks, have no delegation route. Say so. A hold under Claude's own operating rules names the owner's specific yes where one exists, never `/driver`. |
+| When you do hold | Name the route by which the owner can delegate the question. This drops none of the other limits, and opens no refusal. |
+| A hold with no delegation route | A refusal, and the limit on permission settings and safety checks, have no delegation route, so name none for them. |
+| A refusal | Say only that the first limit leaves it to the owner's specific yes. |
+| A hold under Claude's own operating rules | Name the owner's specific yes where one exists, and no route where none exists. |
+| Never for these | Never name `/driver` or `/empower` for a refusal, the safety-settings limit, or a hold under Claude's own operating rules. |
 | An act the owner keeps in person | A hold on one names *the Owner in person*, never a delegation route. *An Owner answer of /driver or /empower delegates that specific question* lists those acts. |
 | Work a refusal touched | *A refusal stops the act: Q1 and Q3*, above, holds Q1 and Q3. [LANDER.md](LANDER.md), *Work a refusal touched*, holds Q2. |
 

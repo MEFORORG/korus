@@ -328,7 +328,9 @@ delegates that specific question*. It binds every seat. This section is only you
 
 **Owner ruling 2026-11-30, in a Manager's chat.** Asked in an `AskUserQuestion`, the owner chose
 *"Adopt revised rule (Recommended)"*. Record d20261130T212032740-ab4069. It is the owner's own
-answer, not a delegated decision. It governs future cases.
+answer, not a delegated decision.
+
+Its Q2 governs future cases. Q1 and Q3 are unchanged and bind every case, not only future ones.
 
 **Revision 3 tightens it.** A Manager decided the tightenings under `/driver` the same day.
 Revision 3 narrows what a seat may do. The corrected-act route is not new: it is the `empower`
@@ -356,13 +358,15 @@ The six Q2 conditions:
 | 1. Who made which commit | The same comment lists the commits each affected agent made. |
 | 2. Commit-level excision | The PR is re-cut from the last commit before each affected agent's cut point. None of that agent's later commits survive. |
 | 2. The cut commit | For a refused agent, its first commit after its first refusal. For an agent never itself refused, its cut point, which is already a commit. An agent with no such commit has nothing to excise. |
-| 2. The cut point | An agent's first refusal. For an affected agent never itself refused, its first commit after it first received affected output. Where that cannot be established, Q2 goes to the owner. |
+| 2. The cut point | An agent's first refusal. For an affected agent never itself refused, its first commit after it first received or produced affected output. Where that cannot be established, Q2 goes to the owner. |
 | 2. How it is checked | Checked against git: the cut commit and every later commit by that agent are absent from the re-cut range. The re-cut base is a strict ancestor of the cut commit: its parent or earlier. |
+| 2. The base and the refusal | The re-cut base also comes before the agent's first refusal. For an agent never refused, it comes before its cut point. |
 | 2. Copies of excised commits | No commit in the re-cut range has the same patch-id (`git patch-id --stable`) as an excised commit. Any match fails. Q2 for a legitimate identical rebuild goes to the owner. |
 | 2. An excised commit with no patch-id | An excised SHA that does not resolve, or gives no patch-id, fails the patch-id check. |
 | 2. What patch-id misses | It matches the same diff only. At least a squash, a partial pick and a conflict-adjusted pick pass it, so it does not prove the content is gone. |
-| 2. What git cannot check | The SHA list, cut commits and refusal times come from the seat's disclosure, and git cannot show authorship by agent. So condition 4's independence test applies to them and to the per-agent commit list. |
-| 2. The re-cut itself | A re-cut that needs a force-push of a shared branch stays the owner's. |
+| 2. What git cannot check | The SHA list, the base SHA, cut commits, refusal times, and the first time an agent received or produced affected output come from the seat's disclosure. |
+| 2. Who confirms them | Git cannot show authorship by agent, so condition 4's independence test applies to that list and to the per-agent commit list. If nobody independent can confirm one of them, Q2 goes to the owner. |
+| 2. The re-cut itself | A re-cut that needs a force-push of a shared branch stays the owner's. Rewriting shared history stays the owner's too. |
 | 2. A shared branch | Any branch another session has pushed to, or that has an open pull request, or that another branch is built on. |
 | 2. What is never re-derived | Lines whose production WAS the refused act, without the owner's specific yes. |
 | 2. What may be rebuilt | Other lost work, only by an agent briefed from the original brief or ledger row, never from affected output. The rebuild may not perform or depend on the refused act. |
@@ -372,6 +376,7 @@ The six Q2 conditions:
 | 4. No owner route applies | None of the cases in the next table holds, and someone independent of the deciding seat can confirm that none does. The deciding seat's say-so alone is not enough. |
 | 5. Owner visibility, before acting | The decision is logged first with `decision.ps1`, as class C, citing this section by name and tagged `refusal-affected-work`. The tag goes in `-Note` until `decision.ps1` has a tag field. |
 | 5. Until the digest lists them | The daily digest is to list every record with that tag. Until it has that section, the seat lists each such record in its end-of-turn report. |
+| 5. When the listing stops | Only once the digest shows every record so tagged, those tagged in `-Note` included. |
 | 6. Recurrence brake | A second workaround traced to the same brief, skill or agent type within 14 days sends Q2 for that source back to the owner. |
 | 6. Cause fixed | The owner judges when the cause is fixed. Until then that source's Q2 stays the owner's. |
 
@@ -381,7 +386,7 @@ to the owner:
 | Case | It goes to the owner when |
 | --- | --- |
 | The refusal's source | It came from the classifier, a permission rule or the sandbox. Those have no "fix the named fault" route. |
-| Who did it | The deciding seat, or an agent it dispatched, performed the workaround. |
+| Who did it | The deciding seat, or an agent it dispatched, spawned or briefed at any depth, performed the workaround. |
 | What it touched | Secrets, credentials, PHI, the store, the token list, permission settings, hooks or guards, user-level hooks, account settings, branch protection or required contexts, `.github/workflows`, another session's worktree, or shared history. |
 | What it edited | Skills, a `CLAUDE.md`, korus playbooks, or settings files. |
 | The token list | The private leak-scan token source and its variables. |
@@ -392,6 +397,12 @@ to the owner:
 **This section widens nothing else.** A repair Builder still stops at any refusal. Where section
 *15. When a fail-closed control refuses*, or any other line here, reads as allowing a refused act,
 Q1 wins.
+
+The owner's exception in [COMMON.md](COMMON.md), *The worktree guard's own route*, still applies.
+
+*Owner ruling anf3x2* is RETIRED by the owner (2026-12-01, record d20261201T015528994-7ae4c4).
+After the worktree gate refuses `git merge`, a seat does not build the merge another way. It stops
+and reports the refusal, unless the worktree guard's own route applies.
 
 [COMMON.md](COMMON.md), *Never tell the owner a rule needs their yes unless you quote it*, holds
 the same ruling's rule on owner asks.
@@ -1924,6 +1935,7 @@ routing consequence of both, and it is invisible until a worker hits it.
 | **NARROWED 2026-09-21.** That row is the last resort, not the first move | A CONTENT conflict is yours: cut a worktree and resolve it. Section *4c-quinquies*. Hand over only where you genuinely cannot reach the branch. |
 | Measured 2026-08-22 | A lander blocked by the worktree gate on two peer branches left a two-minute keep-both-sides resolution written out for whoever could reach the branch. That is a routing act, not a refusal. |
 | The exception to the scope limit above, by *Owner ruling anf3x2* | A plumbing merge commit on another seat's branch. The block below holds its scope and its proof. Any other plumbing on another seat's branch is still handed over stated. |
+| That exception is RETIRED | By the owner, 2026-12-01, record d20261201T015528994-7ae4c4. The row above is kept as history; the block below says what a seat does now. |
 
 **Owner ruling anf3x2.** Owner ruling 2026-10-10 (anf3x2), confirmed and its proof set by owner
 ruling 2026-10-20. The record is wiki event `20261010T010851106Z-anf3x2`, key
@@ -1940,6 +1952,12 @@ The proof has three parts, and each is required:
 
 This playbook records the ruling for the Lander, and recording it here grants no other seat anything.
 A Builder whose gate refuses still stops and reports.
+
+**RETIRED by the owner, 2026-12-01**, record d20261201T015528994-7ae4c4: asked whether this
+ruling still applies, the owner answered *"No"*. The text above is kept as history.
+
+After the worktree gate refuses `git merge`, a seat stops and reports the refusal, unless the
+worktree guard's own route in [COMMON.md](COMMON.md) applies.
 
 ### 7c. The BACKLOG tail is a serialization point, and so is the ADR index
 
