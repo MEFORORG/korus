@@ -344,6 +344,7 @@ shaped by, a workaround.
 | --- | --- |
 | Q1 and Q3 | In [COMMON.md](COMMON.md), *A refusal stops the act: Q1 and Q3*. |
 | An affected agent | Any agent that was refused, performed a workaround, or worked from an affected agent's output. Every agent it spawned or briefed is one too, nested agents and Repair Manager Builders included. |
+| Not made affected by a fixed hook refusal (owner edit to the empower skill, 2026-12-01) | An agent whose only refusal was a hook or guard naming a fault, which it fixed, then ran the corrected act with no other route, is not made affected by that refusal. Classifier, permission-rule and sandbox refusals: never. |
 | Q2. Who decides | The seat that owns the PR's merge decision, under the owner's standing delegation: the `empower` skill, *The standing delegation (Owner instruction 2026-11-29)*. It decides after a fresh-context adversarial review. |
 | Q2. When it may decide | Only when all six conditions below hold. Otherwise, or if nobody can tell, the question is the owner's. |
 | Q2. While the kill switch is on | `MEFOR_AFK_KILL` reading anything but `off` turns the standing delegation off, so Q2 is the owner's. *The empower rules are on by default* in [COMMON.md](COMMON.md) holds the switch. |
