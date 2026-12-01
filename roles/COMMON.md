@@ -780,8 +780,8 @@ cannot load it still holds the rules, through this section and that file.
 **Owner ruling 2026-11-30, in a Manager's chat**, record d20261130T212032740-ab4069. The owner
 chose *"Adopt revised rule (Recommended)"*. That record covers only the rule the owner adopted.
 
-The same day, a Manager decided under `/driver`: the sandbox in Q1, the guard row, *The test of a
-fix* and *The test, where the fault is the place*.
+The same day, a Manager decided under `/driver`, as tightenings: the sandbox in *Q1. A refusal
+stops the act*, *A guard*, *The test of a fix* and *The test, where the fault is the place*.
 
 The quoted skill rows, and *Q1, read with that quote* and *What is not that route*, restate the
 `empower` skill's first limit, from the Owner instruction of 2026-11-29.
