@@ -854,6 +854,23 @@ rebuild the change on a fresh branch instead:
 
 The resolution is still the Builder's, never yours.
 
+**SUPERSEDED by the owner's ruling of 2026-11-30**, record
+d20261130T212032740-ab4069. The rebuild above, and the spawn route below, get a gate-refused
+merge's result another way. Q1 in [COMMON.md](COMMON.md), *A refusal stops the act: Q1 and Q3*.
+
+That reading of the two routes is a Manager's, under `/driver`, 2026-11-30; the record does not say
+it. Only Q2 of that ruling is limited to future cases. Q1 and Q3 are unchanged and bind every
+case.
+
+A Manager's test under `/driver`, 2026-11-30, which COMMON holds: a fix changes the act so the
+named fault is gone. Running the same act somewhere else, another way, or through another agent
+or worktree is another route.
+
+Where the named fault is where the act runs, moving the act is another route, not a fix.
+
+The worktree guard's own route is in [COMMON.md](COMMON.md), *The worktree guard's own route*:
+only making the agent's own worktree and trying there, where the guard's message gives that route.
+
 | Wiki evidence | |
 | --- | --- |
 | The refusal | A Lander's subagent was refused a merge in a sibling worktree. Event `20260926T192114773Z-khyesf`. |
@@ -861,6 +878,10 @@ The resolution is still the Builder's, never yours.
 | The route above | A Manager's subagent rebuilt a conflicted pull request this way, with no spawn and no owner step. Event `20260928T014254794Z-s7k819`. |
 
 Prefer the fresh branch to a spawn. A subagent cannot outlive a mistake; a spawned session can.
+
+**SUPERSEDED, as the note above says:** both routes in that preference get a gate-refused merge's
+result another way, by a Manager's reading under `/driver`, 2026-11-30. They do not become allowed
+because the worktree guard has a route of its own.
 
 ---
 

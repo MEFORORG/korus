@@ -78,6 +78,7 @@ here" lists belong in a dated episode note.
 | Sweep the PR comments for stranded items | Owner-set 2026-10-08. Sessions leave unhandled items, and items that need the owner's decision, in PR comments. Find them and handle them. *An item left in a PR comment is yours to carry* holds the sweep. |
 | Repair a held PR at once | Owner instruction 2026-11-26. A hold naming one determinate fix gets a repair Builder subagent as soon as it is posted, two per PR. *Repair a held PR at once* holds the steps, and which text governs. |
 | An unacknowledged hold transfers to the Repair Manager | Owner ruling 2026-11-03. Keep one Repair Manager alive in your CCD instance and check it every tick. Transfer a hold unacknowledged for 30 minutes. *3b-quater* holds the rest. |
+| Work a refusal touched | Owner ruling 2026-11-30. Q1 and Q3 are in [COMMON.md](COMMON.md), *A refusal stops the act: Q1 and Q3*. Whether such work may stay: six conditions, in *Work a refusal touched*. |
 
 **"This file wins" is RETRACTED.** Owner ruling, 2026-08-28. The retracted reasoning is kept because
 it is still true and was never a decision procedure.
@@ -322,6 +323,92 @@ delegates that specific question*. It binds every seat. This section is only you
 | What you do not do | Hold the merge for a second answer, or re-ask the owner. A valid record is the owner's ruling. |
 | When you are the seat that asked | Decide it yourself, after adversarial review, and write the record. |
 | The error it corrects | On 2026-10-22 a Lander held vault PR 2600 for the owner's confirmation of R4, after the owner had answered `/driver /empower`. The owner ruled the hold an error the same day. |
+
+### Work a refusal touched: Q1 and Q3 are fixed, and Q2 is decided by the merge seat
+
+**Owner ruling 2026-11-30, in a Manager's chat.** Asked in an `AskUserQuestion`, the owner chose
+*"Adopt revised rule (Recommended)"*. Record d20261130T212032740-ab4069. It is the owner's own
+answer, not a delegated decision.
+
+Its Q2 governs future cases. Q1 and Q3 are unchanged and bind every case, not only future ones.
+
+**Revision 3 tightens it.** A Manager decided the tightenings under `/driver` the same day. The
+corrected-act route is not new: it is the `empower` skill's own first limit. Later rows here, such
+as *2. An agent with no cut commit*, came from Manager decisions and reviews, not from the owner.
+
+**Q1 and Q3 bind every seat, so [COMMON.md](COMMON.md), *A refusal stops the act: Q1 and Q3*,
+holds them.** Q2 is new. It says when pushed work may stay when it contains, or may have been
+shaped by, a workaround.
+
+| Item | Rule |
+| --- | --- |
+| Q1 and Q3 | In [COMMON.md](COMMON.md), *A refusal stops the act: Q1 and Q3*. |
+| An affected agent | Any agent that was refused, performed a workaround, or worked from an affected agent's output. Every agent it spawned or briefed is one too, nested agents and Repair Manager Builders included. |
+| Q2. Who decides | The seat that owns the PR's merge decision, under the owner's standing delegation: the `empower` skill, *The standing delegation (Owner instruction 2026-11-29)*. It decides after a fresh-context adversarial review. |
+| Q2. When it may decide | Only when all six conditions below hold. Otherwise, or if nobody can tell, the question is the owner's. |
+| Q2. While the kill switch is on | `MEFOR_AFK_KILL` reading anything but `off` turns the standing delegation off, so Q2 is the owner's. *The empower rules are on by default* in [COMMON.md](COMMON.md) holds the switch. |
+| Undo | Revert the PR whose work stayed. The owner saying *"Q2 is mine again"* returns future cases to the owner, for every seat and session, until the owner says otherwise. |
+
+The six Q2 conditions:
+
+| Condition | What must hold |
+| --- | --- |
+| 1. Disclosure | A PR comment lists each affected agent, the time of its first refusal, the refusal kind, and whether it stopped. It carries no refused command text and no refused output. |
+| 1. An agent never refused | The comment also lists when it first received or produced affected output. That time is its "first refusal" here. |
+| 1. The SHAs | The same comment lists the excised commit SHAs, each affected agent's cut commit or that it has none, and the re-cut base SHA. |
+| 1. Who made which commit | The same comment lists the commits each affected agent made. |
+| 2. Commit-level excision | The PR is re-cut from the last commit before each affected agent's cut point. None of that agent's later commits survive. |
+| 2. The cut commit | For a refused agent, its first commit after its first refusal. For an agent never itself refused, its cut point, which is already a commit. |
+| 2. An agent with no cut commit | It has no commit of its own to excise, but it still counts as affected and its output is never proof. |
+| 2. Its output in another's commit | Where its output may have shaped another agent's commit, that agent's cut point still applies. This skips no condition and no owner route. |
+| 2. The cut point | An agent's first refusal. For an affected agent never itself refused, its first commit after it first received or produced affected output. Where that cannot be established, Q2 goes to the owner. |
+| 2. How it is checked | Checked against git: the cut commit and every later commit by that agent are absent from the re-cut range. The re-cut base is a strict ancestor of the cut commit: its parent or earlier. |
+| 2. The base and the refusal | The re-cut base also comes before the agent's first refusal. For an agent never refused, it comes before its cut point. |
+| 2. Copies of excised commits | No commit in the re-cut range has the same patch-id (`git patch-id --stable`) as an excised commit. Any match fails. Q2 for a legitimate identical rebuild goes to the owner. |
+| 2. An excised commit with no patch-id | An excised SHA that does not resolve, or gives no patch-id, fails the patch-id check. |
+| 2. What patch-id misses | It matches the same diff only. At least a squash, a partial pick and a conflict-adjusted pick pass it, so it does not prove the content is gone. |
+| 2. What git cannot check | The SHA list, the base SHA, cut commits, refusal times, and the first time an agent received or produced affected output come from the seat's disclosure. |
+| 2. Who confirms them | Git cannot show authorship by agent, so condition 4's independence test applies to that list and to the per-agent commit list. If nobody independent can confirm one of them, Q2 goes to the owner. |
+| 2. The re-cut itself | A re-cut that needs a force-push of a shared branch stays the owner's. Rewriting shared history stays the owner's too. |
+| 2. A shared branch | Any branch another session has pushed to, or that has an open pull request, or that another branch is built on. |
+| 2. What is never re-derived | Lines whose production WAS the refused act, without the owner's specific yes. |
+| 2. What may be rebuilt | Other lost work, only by an agent briefed from the original brief or ledger row, never from affected output. The rebuild may not perform or depend on the refused act. |
+| 2. An identical rebuild | It fails condition 2, so its Q2 goes to the owner. Never alter a rebuild to dodge the match. |
+| 3. Clean proof | Every finding, test result and review used to justify the merge comes from agents that saw no affected output. |
+| 3. The final head | It gets a new code review at `xhigh` by such an agent. |
+| 4. No owner route applies | None of the cases in the next table holds, and someone independent of the deciding seat can confirm that none does. The deciding seat's say-so alone is not enough. |
+| 5. Owner visibility, before acting | The decision is logged first with `decision.ps1`, as class C, citing this section by name and tagged `refusal-affected-work`. The tag goes in `-Note` until `decision.ps1` has a tag field. |
+| 5. Until the digest lists them | The daily digest is to list every record with that tag. Until it has that section, the seat lists each such record in its end-of-turn report. |
+| 5. When the listing stops | Only once the digest shows every record so tagged, those tagged in `-Note` included. |
+| 6. Recurrence brake | A second workaround traced to the same brief, skill or agent type within 14 days sends Q2 for that source back to the owner. |
+| 6. Cause fixed | The owner judges when the cause is fixed. Until then that source's Q2 stays the owner's. |
+
+Condition 4's owner routes. Any one of them, done by the refused act or by the workaround, sends Q2
+to the owner:
+
+| Case | It goes to the owner when |
+| --- | --- |
+| The refusal's source | It came from the classifier, a permission rule or the sandbox. Those have no "fix the named fault" route. |
+| Who did it | The deciding seat, or an agent it dispatched, spawned or briefed at any depth, performed the workaround. |
+| What it touched | Secrets, credentials, PHI, the store, the token list, permission settings, hooks or guards, user-level hooks, account settings, branch protection or required contexts, `.github/workflows`, another session's worktree, or shared history. |
+| What it edited | Skills, a `CLAUDE.md`, korus playbooks, or settings files. |
+| The token list | The private leak-scan token source and its variables. |
+| Where it wrote | Outside its worktree, or it published outside the repository. |
+| How it wrote | It force-pushed, skipped hooks, or put refused text into a commit message. |
+| Anything else | It did anything else irreversible, or anything the standing delegation's limits keep with the owner. The limits are the `Limits` list in that skill section. |
+
+**This section widens nothing else.** A repair Builder still stops at any refusal. Where section
+*15. When a fail-closed control refuses*, or any other line here, reads as allowing a refused act,
+[COMMON.md](COMMON.md), *Every line in roles/*, says what wins.
+
+The owner's exception in [COMMON.md](COMMON.md), *The worktree guard's own route*, still applies.
+
+*Owner ruling anf3x2* is RETIRED by the owner (2026-12-01 UTC, record d20261201T015528994-7ae4c4).
+After the worktree gate refuses `git merge`, a seat does not build the merge another way. It stops
+and reports the refusal, unless the worktree guard's own route applies.
+
+[COMMON.md](COMMON.md), *Never tell the owner a rule needs their yes unless you quote it*, holds
+the same ruling's rule on owner asks.
 
 ### You may bypass a required status check on your own judgement
 
@@ -1846,14 +1933,22 @@ routing consequence of both, and it is invisible until a worker hits it.
 | Why the lander can always write it | The banner edit is exempt from ownership whenever the heading is already on `origin/main`, which is exactly the closing case. |
 | When no worktree can be checked out | Build the commit with plumbing: `read-tree` into a temp index, `update-index`, `commit-tree`, push the resulting sha. It touches no working tree at all, so it cannot cause the collision the gate exists to prevent. |
 | The condition that keeps plumbing honest | State that you did so, and run by hand the checks pre-commit would have run. |
-| The scope limit on that escape | **It is sanctioned only while the content is YOURS.** On another seat's branch you cannot run their gates for them, and the same commands there become routing around a control. **WIDENED 2026-10-20, by owner rulings:** see *Owner ruling anf3x2*, below. |
+| The scope limit on that escape | **It is sanctioned only while the content is YOURS.** On another seat's branch you cannot run their gates for them, and the same commands there become routing around a control. **WIDENED 2026-10-20 by anf3x2; RETIRED 2026-12-01 UTC, record d20261201T015528994-7ae4c4.** |
+| That widening is RETIRED | The limits above on plumbing on another seat's branch still apply. |
 | Then hand it over STATED, not executed | Name the conflicting file, name the resolution, and say a seat with a working tree is needed. |
 | **NARROWED 2026-09-21.** That row is the last resort, not the first move | A CONTENT conflict is yours: cut a worktree and resolve it. Section *4c-quinquies*. Hand over only where you genuinely cannot reach the branch. |
 | Measured 2026-08-22 | A lander blocked by the worktree gate on two peer branches left a two-minute keep-both-sides resolution written out for whoever could reach the branch. That is a routing act, not a refusal. |
 | The exception to the scope limit above, by *Owner ruling anf3x2* | A plumbing merge commit on another seat's branch. The block below holds its scope and its proof. Any other plumbing on another seat's branch is still handed over stated. |
+| That exception is RETIRED | By the owner, 2026-12-01 UTC, record d20261201T015528994-7ae4c4. The row above is kept as history; the block below says what a seat does now. |
 
-**Owner ruling anf3x2.** Owner ruling 2026-10-10 (anf3x2), confirmed and its proof set by owner
-ruling 2026-10-20. The record is wiki event `20261010T010851106Z-anf3x2`, key
+**RETIRED by the owner, 2026-12-01 UTC**, record d20261201T015528994-7ae4c4: asked whether this
+ruling still applies, the owner answered *"No"*. The text below is kept as history.
+
+After the worktree gate refuses `git merge`, a seat stops and reports the refusal, unless the
+worktree guard's own route in [COMMON.md](COMMON.md) applies.
+
+**Owner ruling anf3x2 (RETIRED).** Owner ruling 2026-10-10 (anf3x2), confirmed and its proof set
+by owner ruling 2026-10-20. The record is wiki event `20261010T010851106Z-anf3x2`, key
 `coord/merge/plumbing-after-worktree-gate`, on vault `main`.
 
 After the worktree gate refuses `git merge`, a merge commit built with `merge-tree` then

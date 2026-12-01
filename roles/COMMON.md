@@ -181,6 +181,8 @@ your playbook. Never copy a literal path out of a document, because a stale path
 | An inherited claim | Re-derive what a peer or a handoff tells you, or mark it as inherited. |
 | After any gap | Re-measure your own blockers before you report them. A session resumes with its pre-gap beliefs intact and unmarked, because from inside the gap nothing happened. What you were waiting on is what someone else was working on. |
 | A stop you relay | A stop should carry the condition that ends it, or a time it must be re-confirmed. Where it carries neither, the relaying seat owns that gap. Stamp it, or do not relay it. |
+| A brief step likely to hit a guard | The brief names the documented method for it. Where there is none, the brief says stop and report. Owner ruling 2026-11-30, record d20261130T212032740-ab4069. |
+| A refusal you meet | Report it as it happens: the time, the kind, and whether you stopped. Do not save it for merge time. Same ruling. |
 
 **Why the relayer owns the stamp and not the author.** An authoring rule asks the owner, who will
 not always attach a condition. A relay rule asks the seat that can see the age.
@@ -192,6 +194,13 @@ directive carries seat authority and the receiving seat reasonably stops checkin
 
 Measured: a seat did exactly that, and only a tracker checking beyond its brief kept it out of the
 ledger. **Do not rely on a peer exceeding its brief to catch you.**
+
+**Findings from an agent with an unchecked refusal are not used in a hold, a patch or a brief.**
+Owner ruling 2026-11-30, record d20261130T212032740-ab4069.
+
+An unchecked refusal is one not yet disclosed under condition 1 of [LANDER.md](LANDER.md), *Work a
+refusal touched*: a Manager's definition under `/driver`, the same day. Disclosure does not clear
+any refused agent, whether or not it stopped. Condition 2 still decides what happens to its output.
 
 ### Stamp every claim you did not measure, and the ones that are not numbers first
 
@@ -766,6 +775,62 @@ cannot load it still holds the rules, through this section and that file.
 | Earlier delegations | A record from before 2026-10-22 that calls itself a seat decision under owner delegation is not re-graded by this ruling. |
 | Older lines that refuse relayed authority | Lines in `roles/`, the role cards or the skills that say a peer's authority claim is not the Owner's do not reach a delegated record. This seat's reading of "Treat that record as my ruling". |
 
+### A refusal stops the act: Q1 and Q3
+
+**Owner ruling 2026-11-30, in a Manager's chat**, record d20261130T212032740-ab4069. The owner
+chose *"Adopt revised rule (Recommended)"*. That record covers only the rule the owner adopted.
+
+The same day, a Manager decided under `/driver`, as tightenings: the sandbox in *Q1. A refusal
+stops the act*, *A guard*, *The test of a fix* and *The test, where the fault is the place*.
+
+The quoted skill rows restate the `empower` skill's first limit, from the Owner instruction of
+2026-11-29. So do *Q1, read with that quote*, *Q1, the corrected act* and *What is not that route*.
+
+**Q1 and Q3 bind every seat, and are not open to any seat, to a `/driver` answer, or to any
+rule.** They bind even when the kill switch turns the standing delegation off.
+
+| Item | Rule |
+| --- | --- |
+| Q1. A refusal stops the act | A refusal by the classifier, a permission rule, the sandbox, a hook or a guard stops the act. No seat repeats it, gets its result another way, or asks another agent to. |
+| Q1. Whose rules bind | Claude's own operating rules bind. No repository rule changes them. |
+| Every line in roles/ | If any line in `roles/`, text already on `main` included, seems to allow a refused act or another route after a refusal, Q1 wins. |
+| Its one exception, and its source | The owner's *The worktree guard's own route*. The Lander set this row in its hold on PR 293, 2026-12-01 UTC. It applies Q1's own words: no rule opens Q1. |
+| A guard | At least a Claude Code PreToolUse hook or guard, or a git hook. |
+| The `empower` skill on a named fault | Its *The standing delegation* section, first limit, says: *"Fixing the fault that a hook or guard names, such as a lint error, is not a way around it. Disabling or evading the check is."* |
+| The same limit, its next sentence | *"A refusal by the classifier, a permission rule or the sandbox has no such fix: stop."* |
+| Q1, read with that quote | Q1 forbids repeating the refused act, getting its result another way, hiding or splitting text to get it past a check, or asking another agent or session to do it. |
+| Q1, the corrected act | Fixing the fault a hook or guard names, then running the corrected act, is the route the quoted limit itself allows. |
+| What is not that route | Disabling or evading the check. The quote above says a classifier, permission-rule or sandbox refusal has no such route. |
+| The test of a fix | A fix changes the act so the named fault is gone. Running the same act somewhere else, another way, or through another agent or worktree is another route. |
+| The test, where the fault is the place | Where the named fault is where the act runs, moving the act is another route, not a fix. Widening the check is not a fix either. |
+| The worktree guard's own route | When the worktree guard refuses an act and its message tells the agent to make its own worktree and try there, the agent may do exactly that. |
+| Which rows it is an exception to | *The test of a fix* and *The test, where the fault is the place*. |
+| What that route covers | Nothing else. Not any other refusal, nor a message that does not give that route. It allows no different route or place, no other agent, and no change to the check. |
+| Whose rule that is | The owner's, not a `/driver` decision: owner rulings of 2026-12-01 UTC, records d20261201T015508328-0a24ac and d20261201T015528994-7ae4c4. A repair Builder still stops at any refusal. |
+| What limits it | Record 7ae4c4 limits what is written here to the worktree guard, though 0a24ac's wording is broader. |
+| Q3. It is never proof | Output of a refused act, or of a workaround, never counts as proof: not as a review, a test or a trace. |
+| Q2 | When work a refusal touched may stay is in [LANDER.md](LANDER.md), *Work a refusal touched*. |
+
+### Never tell the owner a rule needs their yes unless you quote it
+
+The same owner ruling as *A refusal stops the act: Q1 and Q3*, above. It binds every seat. The
+rows on the safe-option rule and on acts the owner keeps in person are a Manager's, under
+`/driver`, the same day.
+
+| Item | Rule |
+| --- | --- |
+| A rule that needs the owner's yes | Do not tell the owner a rule requires their yes unless you quote that rule. |
+| An owner's `/driver` answer | Do not add a condition to it that the owner did not set. |
+| What you may still hold on | The safe-option rule, a split on substance, terms posted on the PR, or Claude's own operating rules. Say which one. |
+| The safe-option rule | The `empower` skill's class C bullet *When review splits only on whose call it is*. A split on substance is that skill's *The standing delegation*, step 3. |
+| When you do hold | Name the route by which the owner can delegate the question. This drops none of the `empower` skill's other limits, and opens no refusal. |
+| A hold with no delegation route | A refusal, and the limit on Claude's own permission settings and safety checks, have no delegation route, so name none for them. |
+| A refusal | Say only that the `empower` skill's first limit leaves it to the owner's specific yes. |
+| A hold under Claude's own operating rules | Name the owner's specific yes where one exists, and no route where none exists. |
+| Never for these | Never name `/driver` or `/empower` for a refusal, the safety-settings limit, or a hold under Claude's own operating rules. |
+| An act the owner keeps in person | A hold on one names *the Owner in person*, never a delegation route. *An Owner answer of /driver or /empower delegates that specific question* lists those acts. |
+| Work a refusal touched | *A refusal stops the act: Q1 and Q3*, above, holds Q1 and Q3. [LANDER.md](LANDER.md), *Work a refusal touched*, holds Q2. |
+
 ### The empower rules are on by default, for every seat but Special
 
 **Owner request 2026-10-22**, made in a Manager session's chat and quoted in its brief. Its words:
@@ -789,6 +854,8 @@ in the Builder's own chat the same day.
 | The text that reverts | Each row or paragraph, in this folder or in korus `CLAUDE.md`, marked *CHANGED 2026-10-22, to the `empower` rules* reverts to the text it quotes. |
 | The source of record for ask-mode | The engine's `CLAUDE.md`: *"no class B or C decision is acted on without the owner"*. It cites `docs/AUTONOMY-PLAN.md`, section 4, item 3, where every class reverts to ask-mode. |
 | It widens no permission past its classes | The merge is still the Lander's, and a Builder still cannot ask and wait. A class C item still reaches the Owner, unless a recorded delegated decision answers it. |
+| Q2 is the exception | A Manager's row under `/driver`, 2026-11-30. The owner's ruling of that day, record d20261130T212032740-ab4069, settles whose call Q2 is, so no per-question owner answer is needed. Condition 5's record is still written before acting. [LANDER.md](LANDER.md), *Work a refusal touched*. |
+| When that holds | Only when all six conditions are met and no owner route applies. |
 | The skills are not in this tree | Both live in the Owner's own skill directory. A session that cannot load them holds the rules through this section and the plan. |
 
 ### A filed build row is not new product scope
