@@ -793,6 +793,8 @@ rule.** They bind even when the kill switch turns the standing delegation off.
 | --- | --- |
 | Q1. A refusal stops the act | A refusal by the classifier, a permission rule, the sandbox, a hook or a guard stops the act. No seat repeats it, gets its result another way, or asks another agent to. |
 | Q1. Whose rules bind | Claude's own operating rules bind. No repository rule changes them. |
+| Every line in roles/ | If any line in `roles/`, text already on `main` included, seems to allow a refused act or another route after a refusal, Q1 wins. |
+| Its one exception, and its source | The owner's *The worktree guard's own route*. The Lander set this row in its hold on PR 293, 2026-12-01 UTC. It applies Q1's own words: no rule opens Q1. |
 | A guard | At least a Claude Code PreToolUse hook or guard, or a git hook. |
 | The `empower` skill on a named fault | Its *The standing delegation* section, first limit, says: *"Fixing the fault that a hook or guard names, such as a lint error, is not a way around it. Disabling or evading the check is."* |
 | The same limit, its next sentence | *"A refusal by the classifier, a permission rule or the sandbox has no such fix: stop."* |
@@ -805,6 +807,7 @@ rule.** They bind even when the kill switch turns the standing delegation off.
 | Which rows it is an exception to | *The test of a fix* and *The test, where the fault is the place*. |
 | What that route covers | Nothing else. Not any other refusal, nor a message that does not give that route. It allows no different route or place, no other agent, and no change to the check. |
 | Whose rule that is | The owner's, not a `/driver` decision: owner rulings of 2026-12-01 UTC, records d20261201T015508328-0a24ac and d20261201T015528994-7ae4c4. A repair Builder still stops at any refusal. |
+| What limits it | Record 7ae4c4 limits what is written here to the worktree guard, though 0a24ac's wording is broader. |
 | Q3. It is never proof | Output of a refused act, or of a workaround, never counts as proof: not as a review, a test or a trace. |
 | Q2 | When work a refusal touched may stay is in [LANDER.md](LANDER.md), *Work a refusal touched*. |
 
@@ -852,6 +855,7 @@ in the Builder's own chat the same day.
 | The source of record for ask-mode | The engine's `CLAUDE.md`: *"no class B or C decision is acted on without the owner"*. It cites `docs/AUTONOMY-PLAN.md`, section 4, item 3, where every class reverts to ask-mode. |
 | It widens no permission past its classes | The merge is still the Lander's, and a Builder still cannot ask and wait. A class C item still reaches the Owner, unless a recorded delegated decision answers it. |
 | Q2 is the exception | A Manager's row under `/driver`, 2026-11-30. The owner's ruling of that day, record d20261130T212032740-ab4069, settles whose call Q2 is, so no per-question owner answer is needed. Condition 5's record is still written before acting. [LANDER.md](LANDER.md), *Work a refusal touched*. |
+| When that holds | Only when all six conditions are met and no owner route applies. |
 | The skills are not in this tree | Both live in the Owner's own skill directory. A session that cannot load them holds the rules through this section and the plan. |
 
 ### A filed build row is not new product scope
