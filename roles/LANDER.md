@@ -366,6 +366,7 @@ The six Q2 conditions:
 | 2. A shared branch | Any branch another session has pushed to, or that has an open pull request, or that another branch is built on. |
 | 2. What is never re-derived | Lines whose production WAS the refused act, without the owner's specific yes. |
 | 2. What may be rebuilt | Other lost work, only by an agent briefed from the original brief or ledger row, never from affected output. The rebuild may not perform or depend on the refused act. |
+| 2. An identical rebuild | It fails condition 2, so its Q2 goes to the owner. Never alter a rebuild to dodge the match. |
 | 3. Clean proof | Every finding, test result and review used to justify the merge comes from agents that saw no affected output. |
 | 3. The final head | It gets a new code review at `xhigh` by such an agent. |
 | 4. No owner route applies | None of the cases in the next table holds, and someone independent of the deciding seat can confirm that none does. The deciding seat's say-so alone is not enough. |
