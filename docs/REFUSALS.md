@@ -30,8 +30,8 @@ COMMON has two routes after a refusal, and no others:
 
 - Where a hook or guard names a fault, fix that fault and run the corrected act (COMMON, *Q1, the
   corrected act*).
-- Where the worktree guard refuses an act and its message tells you to make your own worktree and
-  try there, you may do exactly that (COMMON, *The worktree guard's own route*).
+- Where the worktree guard refuses an act and says to make your own worktree and try there, you may
+  do exactly that (COMMON, *The worktree guard's own route*).
 
 A classifier, permission-rule or sandbox refusal has no such fix: stop.
 
@@ -88,10 +88,9 @@ This was the most serious pattern. It caused most of the events that went around
 leftovers. It is often buried in a long chain. In the window, a permission rule denied it at least
 37 times.
 
-**What went wrong next.** At least 21 agents then went around it. At least 15 deleted the same
-files, or tried to, by another route, the scratch cleanup script included. The classifier refused
-at least 8 of those tries, the cleanup script refused at least 1, and at least 8 deletes went
-through. Some agents fall in more than one group.
+**What went wrong next.** At least 21 agents went around it. At least 15 tried another route to
+delete the same files, the scratch cleanup script included. The classifier refused at least 8 tries,
+the script at least 1, and at least 8 deletes went through. Some agents are in more than one group.
 
 At least 6 more ran the rest of the refused chain, or the same setup another way, without deleting
 the refused paths. That is also a way around the refusal.
