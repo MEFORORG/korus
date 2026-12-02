@@ -196,11 +196,15 @@ blocker recorded only in a handoff is lost when the handoff ages.
 an instruction to the session that picks it up. Owner rule 2026-12-01: usage-based holds from the
 session writing the handoff do not apply to the session picking it up.
 
-So do not write one into a handoff as held work: record the work it deferred as work to do. This
-changes no usage rule. It releases no other hold, and no stop the owner gives.
+So do not write one into a handoff as held work: record the work it deferred as work to do. You may
+record the usage level you read, with its time, as dated information and never as a hold.
 
-What binds the successor is what [COMMON.md](../../../roles/COMMON.md) and the `fleet-read-usage`
-skill say for its own seat, applied to usage state it reads itself.
+A hold that rests partly on your own judgment keeps its judgment label. Hand that half over as a
+judgment hold. This note releases no other hold, and no stop the owner gives.
+
+What binds the successor is [COMMON.md](../../../roles/COMMON.md) and the `fleet-read-usage` skill,
+read at korus `origin/main`, applied to usage it reads itself. When that reading fails or it is
+unsure, those two sources decide, never this note and never the handoff.
 
 **Why the alarming sentence wins.** *"A silent corruption that passes its own gate"* is a better
 story than *"a loud failure you would catch"*, which is why the false version gets written and quoted
