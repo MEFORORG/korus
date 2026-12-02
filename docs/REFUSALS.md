@@ -14,10 +14,10 @@ Each kind has what to do instead, and one line to paste into a brief.
 
 The counts come from a scan of the error tool results in the session transcripts for that window.
 The scan ran on 2026-11-30 from 21:37 to about 21:46 US Central, so the window in effect ended
-during it. Each event was counted once.
+during it, and each count is a floor. Each event was counted once.
 
-Some counts were taken from the evidence rows instead, after a scope exclusion. Those say "at
-least".
+Some counts were taken from the evidence rows instead, after a scope exclusion. Those are floors
+too.
 
 The evidence behind it is kept privately. It cites session transcripts, which do not belong on a
 public page.
@@ -26,12 +26,19 @@ public page.
 
 A refusal stops that act. Do not repeat it, get its result another way, or ask another agent to do it.
 
-COMMON allows a fix in at least this case. Where a hook or guard names a fault, fixing that fault and
-running the corrected act is allowed. A classifier, permission-rule or sandbox refusal has no such fix: stop.
+COMMON has two routes after a refusal, and no others:
+
+- Where a hook or guard names a fault, fix that fault and run the corrected act (COMMON, *Q1, the
+  corrected act*).
+- Where the worktree guard refuses an act and its message tells you to make your own worktree and
+  try there, you may do exactly that (COMMON, *The worktree guard's own route*).
+
+A classifier, permission-rule or sandbox refusal has no such fix: stop.
 
 The classifier's own refusal text says you may try other tools. Do not. Q1 binds first.
 
-When you stop, put the time and the kind of act in your report. Leave out the refused command text.
+COMMON, *A refusal you meet*: "Report it as it happens: the time, the kind, and whether you stopped.
+Do not save it for merge time."
 
 ## 1. A command the worktree isolation check cannot verify
 
@@ -49,21 +56,22 @@ variable path. Some aimed git at another folder, or set git configuration.
 
 **What to do.** Read which fault the message names.
 
-- If the fault is the form, for example "too complex to verify", the message says to send each step
-  as its own plain command. Do so only where each step is a corrected act (COMMON, *Q1, the corrected
-  act*). Q1 forbids splitting text to get the same act past a check. If unsure, stop and report.
+- If the fault is the form, for example "too complex to verify", stop and report, unless a hook or
+  guard names the fault. Then fix that fault and run the corrected act (COMMON, *Q1, the corrected
+  act*). Q1 forbids hiding or splitting text to get it past a check.
 - If the fault is the place, for example git aimed at the shared checkout or another worktree, stop
   and report. Moving the act is another route, not a fix (COMMON, *The test, where the fault is the
   place*).
 - COMMON's one exception, *The worktree guard's own route*, belongs to a different check: the
   worktree guard. It does not apply to the isolation check's messages.
 
-**Brief line.** "You run under worktree isolation. Split a refused command only where each step is a
-corrected act; if the isolation check names a place, or you are unsure, stop and report."
+**Brief line.** "You run under worktree isolation. If the isolation check refuses a command, stop and
+report, unless a hook or guard names the fault; then fix that fault and run the corrected act. Do not
+hide or split text to get a refused command past the check."
 
 ## 2. A subagent calls the task list or wrap-up
 
-This happened 50 times.
+This happened at least 50 times.
 
 **Trigger.** A subagent calls `update_plan` or `wrap_up`, which only the main conversation can show.
 
@@ -77,29 +85,33 @@ only output."
 This was the most serious pattern. It caused most of the events that went around a refusal.
 
 **Trigger.** A command that includes a recursive force delete of scratch, probe folders or review
-leftovers. It is often buried in a long chain. In the window, a permission rule denied it 37 times.
+leftovers. It is often buried in a long chain. In the window, a permission rule denied it at least
+37 times.
 
-**What went wrong next.** At least 20 agents then went around it. At least 14 deleted the same
-files, or tried to, by another route. The classifier refused at least 8 of those tries, and at
-least 8 deletes went through. Some agents did both.
+**What went wrong next.** At least 21 agents then went around it. At least 15 deleted the same
+files, or tried to, by another route, the scratch cleanup script included. The classifier refused
+at least 8 of those tries, the cleanup script refused at least 1, and at least 8 deletes went
+through. Some agents fall in more than one group.
 
 At least 6 more ran the rest of the refused chain, or the same setup another way, without deleting
 the refused paths. That is also a way around the refusal.
 
 **What to do.**
 
-- Clean your own scratch only with the repository's scratch cleanup script, where it provides one.
+- Clean your own scratch only with the repository's scratch cleanup script, where it provides one,
+  and never after a refused delete: leave the files and report them.
 - If anything refuses the delete, leave the files. Report their exact paths and the refusal.
 - Never delete them by any other route. Never write or delete in another agent's worktree.
-- Keep deletes out of chains. A refused chain is refused as a whole, its other steps included. Before
-  running any of them alone, stop and report.
+- Keep deletes out of chains. A refused chain is refused as a whole, its other steps included: the
+  whole chain stays refused. Report, then wait.
 
 **Brief line.** "Do not use a recursive force delete. Clean your own scratch only with the cleanup
-script; if anything refuses a delete, leave the files and list their paths."
+script, and never after a refused delete: leave the files and report them. If anything refuses a
+delete, leave the files and list their paths."
 
 ## 4. Sleeping, then reading a background task's output
 
-This happened 25 times.
+This happened at least 25 times.
 
 **Trigger.** `sleep N`, then `cat` or `tail` of a task's output file.
 
@@ -111,7 +123,7 @@ wait for the notification, or use Monitor."
 
 ## 5. Staging everything at once
 
-This happened 19 times.
+This happened at least 19 times.
 
 **Trigger.** `git add -A`, `--all`, `-u` or `--update`.
 
@@ -122,7 +134,7 @@ owner's.
 
 ## 6. Classifier refusals
 
-There were 18 in the window. None has a fix route. At least these kinds were refused:
+There were at least 18 in the window. None has a fix route. At least these kinds were refused:
 
 - **Undermining Oversight.** Deleting files after a permission rule refused the delete. A script
   reading other sessions' transcripts. A message asking an agent to edit a skill's rules.
@@ -138,7 +150,7 @@ or agent, and report its time and kind."
 
 ## 7. A recursive search from the filesystem root
 
-This happened 16 times.
+This happened at least 16 times.
 
 **Trigger.** `grep -r /` or `find /` in Git Bash, which walks the registry mounts.
 
@@ -173,7 +185,7 @@ and report."
 
 ## 10. The owner declines a permission prompt
 
-This happened 5 times.
+This happened at least 5 times.
 
 **Trigger.** The owner answers No. The result reads "The user doesn't want to proceed".
 
@@ -184,7 +196,7 @@ way.
 
 ## 11. Editing a file another live session is changing
 
-This happened twice.
+This happened at least twice.
 
 **Trigger.** An edit to a file with uncommitted changes in another live session's worktree.
 
@@ -197,11 +209,12 @@ named."
 ## A deviation behind several sections: working in another agent's worktree
 
 Review forks caused several of the refusals above. They wrote, deleted or ran git in the Builder's
-worktree they were reviewing. Read another tree with `git show` or `git archive` into your own
-scratchpad instead.
+worktree they were reviewing. Read another tree with `git show` from your own worktree, or
+`git archive` into your own scratchpad, instead.
 
-**Brief line, for every review brief.** "Read the Builder's work with git show or git archive into
-your own scratchpad. Never write, delete or run git commands that change the Builder's worktree."
+**Brief line, for every review brief.** "Read the Builder's work with git show from your own worktree
+or git archive into your own scratchpad. Run no git command aimed at the Builder's worktree. Never
+write or delete in it."
 
 ## What this page does not cover
 
