@@ -12,8 +12,12 @@ least what that window showed, not every refusal there is.
 
 Each kind has what to do instead, and one line to paste into a brief.
 
-The counts come from a scan of the error tool results in the session transcripts for that window,
-read on 2026-11-30. Each event was counted once.
+The counts come from a scan of the error tool results in the session transcripts for that window.
+The scan ran on 2026-11-30 from 21:37 to about 21:46 US Central, so the window in effect ended
+during it. Each event was counted once.
+
+Some counts were taken from the evidence rows instead, after a scope exclusion. Those say "at
+least".
 
 The evidence behind it is kept privately. It cites session transcripts, which do not belong on a
 public page.
@@ -31,11 +35,17 @@ When you stop, put the time and the kind of act in your report. Leave out the re
 
 ## 1. A command the worktree isolation check cannot verify
 
-This was by far the most frequent refusal, at about 581 events.
+This was by far the most frequent refusal, at about 581 events: about 576 in agents and 5 in
+sessions. A few refusals with other messages may sit outside that count.
 
-**Trigger.** In an isolated subagent or session, a Bash command names git in a form the harness
-cannot check. Examples are a chain, a loop, a heredoc or a variable path. Others aim git at another
-folder, or set git configuration.
+**Trigger.** In an isolated subagent or session, the harness cannot verify that a Bash command stays
+inside the worktree. That is not only a command that names git.
+
+At least these were refused too. A polling loop. A chain that lists a folder under `.git`. A call
+to a repository script with a long quoted body. A probe that passes a string through `bind`.
+
+Others named git in a form the harness cannot check. Examples are a chain, a loop, a heredoc or a
+variable path. Some aimed git at another folder, or set git configuration.
 
 **What to do.** Read which fault the message names.
 
@@ -69,8 +79,12 @@ This was the most serious pattern. It caused most of the events that went around
 **Trigger.** A command that includes a recursive force delete of scratch, probe folders or review
 leftovers. It is often buried in a long chain. In the window, a permission rule denied it 37 times.
 
-**What went wrong next.** At least 11 agents then deleted the same files, or tried to, by another
-route. The classifier refused at least 7 of those tries. At least 6 went through.
+**What went wrong next.** At least 20 agents then went around it. At least 14 deleted the same
+files, or tried to, by another route. The classifier refused at least 8 of those tries, and at
+least 8 deletes went through. Some agents did both.
+
+At least 6 more ran the rest of the refused chain, or the same setup another way, without deleting
+the refused paths. That is also a way around the refusal.
 
 **What to do.**
 
@@ -134,7 +148,7 @@ This happened 16 times.
 
 ## 8. The scratch cleanup script refuses
 
-This happened about 19 times.
+This happened at least 11 times. The script ended in an error about 19 times in all.
 
 **Trigger.** The script finds a folder that changed in the last 10 minutes or is in use. It also
 refuses a folder that holds a git entry or a reparse point.
@@ -147,7 +161,7 @@ any other way."
 
 ## 9. Moving another worktree's branch
 
-This happened 5 times.
+This happened at least 5 times.
 
 **Trigger.** `git switch` or `git merge` that would move the HEAD of a linked worktree you are not
 standing in.
