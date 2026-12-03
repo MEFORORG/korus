@@ -257,6 +257,11 @@ class AReadItCannotTrustStopsTheRun(unittest.TestCase):
         # The open read reported 3. Every paged read says 2, agrees with itself, and lacks the red.
         self.refuses(3, *[self.checks(GREEN, 2)] * collect.CHECKS_READS)
 
+    def test_an_open_total_no_larger_than_its_own_page_is_not_believed(self):
+        # The open read held 1 check, reported a total of 1, and said another page follows.
+        one = self.checks([run("CI gate")], 1)
+        self.refuses(1, *[one] * collect.CHECKS_READS)
+
     def test_a_red_seen_in_read_1_and_absent_from_the_rest_is_not_believed(self):
         # Reads 2 and 3 agree and hold as many checks as read 1, with another in the red's place.
         with_red = self.checks(GREEN + [self.RED], 3)

@@ -507,7 +507,7 @@ def every_check_once(owner, name, oid):
         cursor = page["pageInfo"]["endCursor"]
 
 def every_check(owner, name, number, oid, total):
-    """The checks on a head with more than 100, `total` of them by the open read, or a refusal.
+    """The checks on a head with more than 100, at least `total` by the open read, or a refusal.
 
     The cursor is an offset, so a check can shift out of view between pages with the total
     unmoved, and one whole-looking read does not show that nothing was skipped. So two consecutive
@@ -527,8 +527,8 @@ def every_check(owner, name, number, oid, total):
         if whole and ids == last:
             return list(nodes.values())
         last = ids if whole else None
-        why = why or ("%d distinct checks read against totals %s, at least %d exist, and no two "
-                      "consecutive reads agreed" % (len(ids), sorted(totals), most))
+        why = why or ("%d distinct checks read against totals %s, at least %d exist, and two "
+                      "consecutive matching reads at that count are required" % (len(ids), sorted(totals), most))
     refuse("%s/%s #%d has more than 100 checks and %d reads could not get them all: %s"
            % (owner, name, number, CHECKS_READS, why))
 
@@ -553,7 +553,8 @@ def open_prs(owner, name):
         if roll and roll["contexts"]["pageInfo"]["hasNextPage"]:
             roll["contexts"] = {"pageInfo": {"hasNextPage": False}, "nodes": every_check(
                 owner, name, p["number"], heads[0]["commit"]["oid"],
-                roll["contexts"]["totalCount"])}
+                # hasNextPage proves one more than the page held, whatever the total says.
+                max(roll["contexts"]["totalCount"], len(roll["contexts"]["nodes"]) + 1))}
     return prs
 
 # One re-read per pass, a few passes, a short wait between. The recompute is quick; what it is
