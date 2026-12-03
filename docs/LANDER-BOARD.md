@@ -178,7 +178,7 @@ Two traps, each handled in `scripts/board/collect.py` rather than left to the re
 | Trap | What happens | What the collector does |
 | --- | --- | --- |
 | Counting every red check | Advisory legs such as diff-coverage, zizmor, sbom and trivy go red and block nothing. Counting them put 28 harmless pull requests in the human column | Intersects the failing names with the required set, always |
-| `gh pr list --json statusCheckRollup` over 60+ pull requests | Returns HTTP 504. A `jq` default then yields zero failures for every row, which reads exactly like a clean repository | Pages a GraphQL query 20 at a time and halves the page on a failure. It writes nothing unless every open pull request came back with all its checks |
+| `gh pr list --json statusCheckRollup` over 60+ pull requests | Returns HTTP 504. A `jq` default then yields zero failures for every row, which reads exactly like a clean repository | Pages a GraphQL query 20 at a time and halves the page on a failure. It writes nothing unless every open pull request came back, and each head with over 100 checks passed `every_check`'s test, whose docstring names what it can miss |
 
 `tests/test_the_board_reads_readiness_off_the_required_set.py` pins both, and fails when either
 guard is removed.
