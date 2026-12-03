@@ -174,6 +174,10 @@ class AReadItCannotTrustStopsTheRun(unittest.TestCase):
             collect.open_prs("o", "r")
 
     @staticmethod
+    def no_wait():
+        return mock.patch.object(collect.time, "sleep")
+
+    @staticmethod
     def over_100():
         p = pr([run("advisory")])
         commit = p["commits"]["nodes"][0]["commit"]
@@ -213,21 +217,36 @@ class AReadItCannotTrustStopsTheRun(unittest.TestCase):
             "a page that adds nothing": [self.checks(two, 4, True), self.checks(two, 4, True)],
             "an HTTP failure": [done(code=1, stderr="HTTP 504")],
             "data beside an errors list": [done(json.dumps(partial))],
+            # The open read held 1 check and said more follow, so a whole read of 1 is short.
+            "fewer than the open read proved": [self.checks([run("a")], 1)],
             "no rollup on the commit": [done('{"data":{"repository":{"object":null}}}')],
         }
         for name, read in shapes.items():
             calls, patch = self.fake(self.over_100(), *read * collect.CHECKS_READS)
-            with self.subTest(name), patch, self.assertRaises(SystemExit) as cm:
-                collect.open_prs("o", "r")
-            self.assertIn("could not get them all", str(cm.exception.code))
-            self.assertEqual(len(calls), 1 + len(read) * collect.CHECKS_READS)
+            with self.subTest(name), patch, self.no_wait() as slept:
+                with self.assertRaises(SystemExit) as cm:
+                    collect.open_prs("o", "r")
+                self.assertIn("could not get them all", str(cm.exception.code))
+                self.assertNotIn("null", str(cm.exception.code))
+                self.assertEqual(len(calls), 1 + len(read) * collect.CHECKS_READS)
+                self.assertEqual(slept.call_count, collect.CHECKS_READS - 1)
 
     def test_a_whole_read_after_a_short_one_is_used(self):
         short = self.checks([run("a")], 2)
         _, patch = self.fake(self.over_100(), short, self.checks(GREEN, 2))
-        with patch:
+        with patch, self.no_wait():
             got = collect.open_prs("o", "r")
         self.assertEqual(bucket(got[0]), "ready")
+
+    def test_a_low_total_after_a_higher_one_is_not_believed(self):
+        # Read 1 shows 3 exist. Read 2 is whole by its own total of 2, and lacks the newer red.
+        red = run("CI gate", "FAILURE", started="2026-09-19T11:00:00Z")
+        short = self.checks(GREEN, 3)
+        low = self.checks(GREEN, 2)
+        _, patch = self.fake(self.over_100(), short, low, self.checks(GREEN + [red], 3))
+        with patch, self.no_wait():
+            got = collect.open_prs("o", "r")
+        self.assertEqual(collect.classify(got[0], REQUIRED)["failing"], ["CI gate"])
 
     def test_an_unreadable_or_empty_required_set_refuses(self):
         for answer in (done(code=1, stderr="HTTP 404: Branch not protected"), done("")):

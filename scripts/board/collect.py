@@ -465,17 +465,18 @@ def open_page(owner, name, cursor):
     refuse("The open pull request read for %s/%s failed at every page size: %s"
            % (owner, name, err))
 
-# A head whose workflows ran twice can carry more than 100 checks. Engine PR 3601 had 124 on
-# 2026-12-03, and the board refused every refresh while it stayed open.
+# A head whose workflows ran twice can carry more than 100 checks. Measured 2026-12-03 with CHECKS_Q
+# on engine PR 3601 at 41565953e: totalCount 124, under 64 names. The board refused every refresh.
 CHECKS_Q = """query($owner:String!,$name:String!,$oid:GitObjectID!,$cursor:String){
  repository(owner:$owner,name:$name){object(oid:$oid){...on Commit{
   statusCheckRollup{contexts(first:100,after:$cursor){totalCount pageInfo{hasNextPage endCursor}
    nodes{__typename ...on CheckRun{id name status conclusion startedAt}
                     ...on StatusContext{id context state createdAt}}}}}}}}"""
 CHECKS_READS = 3
+CHECKS_WAIT_S = 2.0
 
 def every_check_once(owner, name, oid):
-    """One paged read of every check on commit `oid`, as (nodes, None) or (None, why it is short).
+    """One paged read of the checks on commit `oid`: (nodes, the totals its pages reported, error).
 
     Keyed on the commit, not the pull request, so a push between pages cannot mix two heads.
     """
@@ -485,7 +486,7 @@ def every_check_once(owner, name, oid):
                 "-F", "name=" + name, "-f", "oid=" + oid]
         if cursor:
             args += ["-f", "cursor=" + cursor]
-        r = subprocess.run(args, capture_output=True, text=True)
+        r = subprocess.run(args, capture_output=True, encoding="utf-8", errors="replace")
         try:
             d = json.loads(r.stdout) if r.returncode == 0 else {}
         except ValueError:
@@ -493,29 +494,36 @@ def every_check_once(owner, name, oid):
         commit = ((d.get("data") or {}).get("repository") or {}).get("object") or {}
         page = (commit.get("statusCheckRollup") or {}).get("contexts")
         if d.get("errors") or not page:
-            return None, r.stderr.strip() or json.dumps(d.get("errors"))[:300]
+            return nodes, totals, (r.stderr.strip() or json.dumps(d.get("errors") or
+                                   "the reply held no check rollup for the commit"))[:300]
         before = len(nodes)
         nodes.update((n["id"], n) for n in page["nodes"])
         totals.add(page["totalCount"])
         if not page["pageInfo"]["hasNextPage"]:
-            break
+            return nodes, totals, None
         # A page that adds nothing would page forever.
         if len(nodes) == before:
-            return None, "a page added no new check"
+            return nodes, totals, "a page added no new check"
         cursor = page["pageInfo"]["endCursor"]
-    # The cursor is an offset, so a check that appears between pages can shift one out of view.
-    # Distinct ids against one steady total is what shows that nothing was skipped.
-    if totals != {len(nodes)}:
-        return None, "%d distinct checks read against totals %s" % (len(nodes), sorted(totals))
-    return list(nodes.values()), None
 
-def every_check(owner, name, number, oid):
-    """Every check on a head with more than 100, or a refusal. A short read is never used."""
-    why = ""
-    for _ in range(CHECKS_READS):
-        nodes, why = every_check_once(owner, name, oid)
-        if nodes is not None:
-            return nodes
+def every_check(owner, name, number, oid, first):
+    """Every check on a head whose first read held `first` checks and had more, or a refusal.
+
+    The cursor is an offset, so a check that appears between pages can shift one out of view.
+    Distinct ids against one steady total is what shows that nothing was skipped. `most` is the
+    largest count any read has shown, so a later read with a low total is never believed: it would
+    drop a newer red run and leave the older pass to decide.
+    """
+    most, why = first + 1, ""
+    for attempt in range(CHECKS_READS):
+        if attempt:
+            time.sleep(CHECKS_WAIT_S)
+        nodes, totals, why = every_check_once(owner, name, oid)
+        most = max(most, len(nodes), *totals)
+        if why is None and totals == {len(nodes)} and len(nodes) == most:
+            return list(nodes.values())
+        why = why or ("%d distinct checks read against totals %s, and at least %d exist"
+                      % (len(nodes), sorted(totals), most))
     refuse("%s/%s #%d has more than 100 checks and %d reads could not get them all: %s"
            % (owner, name, number, CHECKS_READS, why))
 
@@ -539,7 +547,8 @@ def open_prs(owner, name):
         roll = heads[0]["commit"]["statusCheckRollup"]
         if roll and roll["contexts"]["pageInfo"]["hasNextPage"]:
             roll["contexts"] = {"pageInfo": {"hasNextPage": False}, "nodes": every_check(
-                owner, name, p["number"], heads[0]["commit"]["oid"])}
+                owner, name, p["number"], heads[0]["commit"]["oid"],
+                len(roll["contexts"]["nodes"]))}
     return prs
 
 # One re-read per pass, a few passes, a short wait between. The recompute is quick; what it is
