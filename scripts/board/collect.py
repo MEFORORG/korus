@@ -440,7 +440,7 @@ OPEN_Q = """query($owner:String!,$name:String!,$first:Int!,$cursor:String){
  repository(owner:$owner,name:$name){pullRequests(states:OPEN,first:$first,after:$cursor){
   totalCount pageInfo{hasNextPage endCursor}
   nodes{number isDraft mergeStateStatus createdAt
-   commits(last:1){nodes{commit{oid statusCheckRollup{contexts(first:100){pageInfo{hasNextPage}
+   commits(last:1){nodes{commit{oid statusCheckRollup{contexts(first:100){totalCount pageInfo{hasNextPage}
     nodes{__typename ...on CheckRun{name status conclusion startedAt}
                      ...on StatusContext{context state createdAt}}}}}}}}}}}"""
 
@@ -506,24 +506,29 @@ def every_check_once(owner, name, oid):
             return nodes, totals, "a page added no new check"
         cursor = page["pageInfo"]["endCursor"]
 
-def every_check(owner, name, number, oid, first):
-    """Every check on a head whose first read held `first` checks and had more, or a refusal.
+def every_check(owner, name, number, oid, total):
+    """The checks on a head with more than 100, `total` of them by the open read, or a refusal.
 
-    The cursor is an offset, so a check that appears between pages can shift one out of view.
-    Distinct ids against one steady total is what shows that nothing was skipped. `most` is the
-    largest count any read has shown, so a later read with a low total is never believed: it would
-    drop a newer red run and leave the older pass to decide.
+    The cursor is an offset, so a check can shift out of view between pages with the total
+    unmoved, and one whole-looking read does not show that nothing was skipped. So two consecutive
+    reads must hold the same ids, no fewer than any count reported so far, and every id that any
+    read here has seen. Two reads that miss the same check, under a total that is also low, would
+    still be accepted.
     """
-    most, why = first + 1, ""
+    most, seen, last, why = total, set(), None, ""
     for attempt in range(CHECKS_READS):
         if attempt:
             time.sleep(CHECKS_WAIT_S)
         nodes, totals, why = every_check_once(owner, name, oid)
-        most = max(most, len(nodes), *totals)
-        if why is None and totals == {len(nodes)} and len(nodes) == most:
+        ids = set(nodes)
+        seen |= ids
+        most = max(most, len(seen), *totals)
+        whole = why is None and totals == {len(ids)} and len(ids) == most
+        if whole and ids == last:
             return list(nodes.values())
-        why = why or ("%d distinct checks read against totals %s, and at least %d exist"
-                      % (len(nodes), sorted(totals), most))
+        last = ids if whole else None
+        why = why or ("%d distinct checks read against totals %s, at least %d exist, and no two "
+                      "consecutive reads agreed" % (len(ids), sorted(totals), most))
     refuse("%s/%s #%d has more than 100 checks and %d reads could not get them all: %s"
            % (owner, name, number, CHECKS_READS, why))
 
@@ -548,7 +553,7 @@ def open_prs(owner, name):
         if roll and roll["contexts"]["pageInfo"]["hasNextPage"]:
             roll["contexts"] = {"pageInfo": {"hasNextPage": False}, "nodes": every_check(
                 owner, name, p["number"], heads[0]["commit"]["oid"],
-                len(roll["contexts"]["nodes"]))}
+                roll["contexts"]["totalCount"])}
     return prs
 
 # One re-read per pass, a few passes, a short wait between. The recompute is quick; what it is

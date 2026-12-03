@@ -178,11 +178,12 @@ class AReadItCannotTrustStopsTheRun(unittest.TestCase):
         return mock.patch.object(collect.time, "sleep")
 
     @staticmethod
-    def over_100():
+    def over_100(total=2):
         p = pr([run("advisory")])
         commit = p["commits"]["nodes"][0]["commit"]
         commit["oid"] = "a" * 40
-        commit["statusCheckRollup"]["contexts"]["pageInfo"] = {"hasNextPage": True}
+        commit["statusCheckRollup"]["contexts"].update(
+            totalCount=total, pageInfo={"hasNextPage": True})
         return page([p])
 
     @staticmethod
@@ -197,8 +198,8 @@ class AReadItCannotTrustStopsTheRun(unittest.TestCase):
         first = self.checks([run("leg %d" % i) for i in range(99)] + [run("CI gate")], 102, True)
         rest = self.checks([run("test (ubuntu-latest)", "FAILURE"), run("last")], 102,
                            first_id=100)
-        calls, patch = self.fake(self.over_100(), first, rest)
-        with patch:
+        calls, patch = self.fake(self.over_100(102), first, rest, first, rest)
+        with patch, self.no_wait():
             got = collect.open_prs("o", "r")
         self.assertEqual(collect.classify(got[0], REQUIRED)["failing"], ["test (ubuntu-latest)"])
         self.assertNotIn("cursor=MTAw", calls[1])
@@ -217,7 +218,7 @@ class AReadItCannotTrustStopsTheRun(unittest.TestCase):
             "a page that adds nothing": [self.checks(two, 4, True), self.checks(two, 4, True)],
             "an HTTP failure": [done(code=1, stderr="HTTP 504")],
             "data beside an errors list": [done(json.dumps(partial))],
-            # The open read held 1 check and said more follow, so a whole read of 1 is short.
+            # The open read reported 2, so a whole read of 1 is short.
             "fewer than the open read proved": [self.checks([run("a")], 1)],
             "no rollup on the commit": [done('{"data":{"repository":{"object":null}}}')],
         }
@@ -233,17 +234,42 @@ class AReadItCannotTrustStopsTheRun(unittest.TestCase):
 
     def test_a_whole_read_after_a_short_one_is_used(self):
         short = self.checks([run("a")], 2)
-        _, patch = self.fake(self.over_100(), short, self.checks(GREEN, 2))
+        _, patch = self.fake(self.over_100(), short, *[self.checks(GREEN, 2)] * 2)
         with patch, self.no_wait():
             got = collect.open_prs("o", "r")
         self.assertEqual(bucket(got[0]), "ready")
 
-    def test_a_low_total_after_a_higher_one_is_not_believed(self):
-        # Read 1 shows 3 exist. Read 2 is whole by its own total of 2, and lacks the newer red.
-        red = run("CI gate", "FAILURE", started="2026-09-19T11:00:00Z")
-        short = self.checks(GREEN, 3)
-        low = self.checks(GREEN, 2)
-        _, patch = self.fake(self.over_100(), short, low, self.checks(GREEN + [red], 3))
+    def refuses(self, total, *reads):
+        _, patch = self.fake(self.over_100(total), *reads)
+        with patch, self.no_wait(), self.assertRaises(SystemExit) as cm:
+            collect.open_prs("o", "r")
+        self.assertIn("could not get them all", str(cm.exception.code))
+
+    RED = run("CI gate", "FAILURE", started="2026-09-19T11:00:00Z")
+
+    def test_a_check_swapped_between_pages_under_a_steady_total_is_not_believed(self):
+        # Read 1 is whole by its own total, and holds "gone" where the newer red belongs.
+        swapped = [self.checks(GREEN, 3, True), self.checks([run("gone")], 3, first_id=9)]
+        whole = [self.checks(GREEN + [self.RED], 3)]
+        self.refuses(3, *swapped, *whole, *whole)
+
+    def test_a_low_but_self_consistent_first_read_is_not_believed(self):
+        # The open read reported 3. Every paged read says 2, agrees with itself, and lacks the red.
+        self.refuses(3, *[self.checks(GREEN, 2)] * collect.CHECKS_READS)
+
+    def test_a_red_seen_in_read_1_and_absent_from_the_rest_is_not_believed(self):
+        # Reads 2 and 3 agree and hold as many checks as read 1, with another in the red's place.
+        with_red = self.checks(GREEN + [self.RED], 3)
+        without = self.checks(GREEN + [run("other")], 3)
+        body = json.loads(without.stdout)
+        rollup = body["data"]["repository"]["object"]["statusCheckRollup"]
+        rollup["contexts"]["nodes"][2]["id"] = "id9"
+        without = done(json.dumps(body))
+        self.refuses(3, with_red, without, without)
+
+    def test_a_red_that_appears_after_read_1_is_read(self):
+        whole = self.checks(GREEN + [self.RED], 3)
+        _, patch = self.fake(self.over_100(), self.checks(GREEN, 2), whole, whole)
         with patch, self.no_wait():
             got = collect.open_prs("o", "r")
         self.assertEqual(collect.classify(got[0], REQUIRED)["failing"], ["CI gate"])

@@ -420,10 +420,9 @@ cards. Say so in the footer rather than forcing them to agree.
 The required set, per repository, is the `gh api` call in
 [section 4a](#4a-classify-on-the-required-checks-because-behind-hides-a-red-one).
 
-Open pull requests, per repository, with the check rollup on each head commit. Use the paged GraphQL
-query `OPEN_Q` in `scripts/board/collect.py`. It reads 100 checks per head; `CHECKS_Q` beside it
-reads all the checks of a head with more, page by page. **Do not use `gh pr list --json statusCheckRollup`.**
-Over 60 or more pull requests it returns HTTP 504, as section 4a records.
+Open pull requests and each head's checks: the paged GraphQL query `OPEN_Q` in
+`scripts/board/collect.py`, and `CHECKS_Q` for a head with over 100 checks. **Do not use
+`gh pr list --json statusCheckRollup`.** Over 60 or more pull requests it returns HTTP 504 (4a).
 
 The merge queue, which is the only true reading of what is enqueued:
 
