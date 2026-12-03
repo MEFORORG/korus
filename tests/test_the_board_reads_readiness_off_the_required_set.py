@@ -173,13 +173,111 @@ class AReadItCannotTrustStopsTheRun(unittest.TestCase):
         with patch, self.assertRaises(SystemExit):
             collect.open_prs("o", "r")
 
-    def test_truncated_checks_refuse(self):
-        p = pr(GREEN)
-        p["commits"]["nodes"][0]["commit"]["statusCheckRollup"]["contexts"]["pageInfo"] = {
-            "hasNextPage": True}
-        _, patch = self.fake(page([p]))
-        with patch, self.assertRaises(SystemExit):
+    @staticmethod
+    def no_wait():
+        return mock.patch.object(collect.time, "sleep")
+
+    @staticmethod
+    def over_100(total=2):
+        p = pr([run("advisory")])
+        commit = p["commits"]["nodes"][0]["commit"]
+        commit["oid"] = "a" * 40
+        commit["statusCheckRollup"]["contexts"].update(
+            totalCount=total, pageInfo={"hasNextPage": True})
+        return page([p])
+
+    @staticmethod
+    def checks(nodes, total, more=False, first_id=0, cursor="MTAw"):
+        nodes = [dict(n, id="id%d" % (first_id + i)) for i, n in enumerate(nodes)]
+        return done(json.dumps({"data": {"repository": {"object": {"statusCheckRollup": {
+            "contexts": {"totalCount": total, "nodes": nodes,
+                         "pageInfo": {"hasNextPage": more, "endCursor": cursor}}}}}}}))
+
+    def test_a_required_red_past_the_first_100_checks_is_read(self):
+        # Engine PR 3601 had 124 checks on 2026-12-03 and the board refused every refresh.
+        first = self.checks([run("leg %d" % i) for i in range(99)] + [run("CI gate")], 102, True)
+        rest = self.checks([run("test (ubuntu-latest)", "FAILURE"), run("last")], 102,
+                           first_id=100)
+        calls, patch = self.fake(self.over_100(102), first, rest, first, rest)
+        with patch, self.no_wait():
+            got = collect.open_prs("o", "r")
+        self.assertEqual(collect.classify(got[0], REQUIRED)["failing"], ["test (ubuntu-latest)"])
+        self.assertNotIn("cursor=MTAw", calls[1])
+        self.assertIn("cursor=MTAw", calls[2])
+        self.assertTrue(all("oid=" + "a" * 40 in c for c in calls[1:]))
+
+    def test_checks_that_never_read_whole_refuse(self):
+        two = [run("a"), run("b")]
+        partial = json.loads(self.checks(two, 2).stdout)
+        partial["errors"] = [{"message": "timeout"}]
+        shapes = {
+            "a check shifted out of view": [self.checks(two, 4, True),
+                                            self.checks(two, 4, first_id=1)],
+            "the total moved between pages": [self.checks(two, 3, True),
+                                              self.checks(two, 4, first_id=2)],
+            "a page that adds nothing": [self.checks(two, 4, True), self.checks(two, 4, True)],
+            "an HTTP failure": [done(code=1, stderr="HTTP 504")],
+            "data beside an errors list": [done(json.dumps(partial))],
+            # The open read reported 2, so a whole read of 1 is short.
+            "fewer than the open read proved": [self.checks([run("a")], 1)],
+            "no rollup on the commit": [done('{"data":{"repository":{"object":null}}}')],
+        }
+        for name, read in shapes.items():
+            calls, patch = self.fake(self.over_100(), *read * collect.CHECKS_READS)
+            with self.subTest(name), patch, self.no_wait() as slept:
+                with self.assertRaises(SystemExit) as cm:
+                    collect.open_prs("o", "r")
+                self.assertIn("could not get them all", str(cm.exception.code))
+                self.assertNotIn("null", str(cm.exception.code))
+                self.assertEqual(len(calls), 1 + len(read) * collect.CHECKS_READS)
+                self.assertEqual(slept.call_count, collect.CHECKS_READS - 1)
+
+    def test_a_whole_read_after_a_short_one_is_used(self):
+        short = self.checks([run("a")], 2)
+        _, patch = self.fake(self.over_100(), short, *[self.checks(GREEN, 2)] * 2)
+        with patch, self.no_wait():
+            got = collect.open_prs("o", "r")
+        self.assertEqual(bucket(got[0]), "ready")
+
+    def refuses(self, total, *reads):
+        _, patch = self.fake(self.over_100(total), *reads)
+        with patch, self.no_wait(), self.assertRaises(SystemExit) as cm:
             collect.open_prs("o", "r")
+        self.assertIn("could not get them all", str(cm.exception.code))
+
+    RED = run("CI gate", "FAILURE", started="2026-09-19T11:00:00Z")
+
+    def test_a_check_swapped_between_pages_under_a_steady_total_is_not_believed(self):
+        # Read 1 is whole by its own total, and holds "gone" where the newer red belongs.
+        swapped = [self.checks(GREEN, 3, True), self.checks([run("gone")], 3, first_id=9)]
+        whole = [self.checks(GREEN + [self.RED], 3)]
+        self.refuses(3, *swapped, *whole, *whole)
+
+    def test_a_low_but_self_consistent_first_read_is_not_believed(self):
+        # The open read reported 3. Every paged read says 2, agrees with itself, and lacks the red.
+        self.refuses(3, *[self.checks(GREEN, 2)] * collect.CHECKS_READS)
+
+    def test_an_open_total_no_larger_than_its_own_page_is_not_believed(self):
+        # The open read held 1 check, reported a total of 1, and said another page follows.
+        one = self.checks([run("CI gate")], 1)
+        self.refuses(1, *[one] * collect.CHECKS_READS)
+
+    def test_a_red_seen_in_read_1_and_absent_from_the_rest_is_not_believed(self):
+        # Reads 2 and 3 agree and hold as many checks as read 1, with another in the red's place.
+        with_red = self.checks(GREEN + [self.RED], 3)
+        without = self.checks(GREEN + [run("other")], 3)
+        body = json.loads(without.stdout)
+        rollup = body["data"]["repository"]["object"]["statusCheckRollup"]
+        rollup["contexts"]["nodes"][2]["id"] = "id9"
+        without = done(json.dumps(body))
+        self.refuses(3, with_red, without, without)
+
+    def test_a_red_that_appears_after_read_1_is_read(self):
+        whole = self.checks(GREEN + [self.RED], 3)
+        _, patch = self.fake(self.over_100(), self.checks(GREEN, 2), whole, whole)
+        with patch, self.no_wait():
+            got = collect.open_prs("o", "r")
+        self.assertEqual(collect.classify(got[0], REQUIRED)["failing"], ["CI gate"])
 
     def test_an_unreadable_or_empty_required_set_refuses(self):
         for answer in (done(code=1, stderr="HTTP 404: Branch not protected"), done("")):

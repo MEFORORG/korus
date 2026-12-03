@@ -149,8 +149,8 @@ pull request's check rollup with it:
 | Waiting on CI | no failing required context, one or more still pending |
 | Ready | every required context green |
 
-A required context that has not reported yet counts as pending. Missing data can then never read as
-ready.
+A required context that has not reported yet counts as pending. A required context
+that has not reported can then never read as ready.
 
 ```bash
 gh api repos/<owner/name>/branches/main/protection/required_status_checks --jq '.contexts[]'
@@ -178,7 +178,7 @@ Two traps, each handled in `scripts/board/collect.py` rather than left to the re
 | Trap | What happens | What the collector does |
 | --- | --- | --- |
 | Counting every red check | Advisory legs such as diff-coverage, zizmor, sbom and trivy go red and block nothing. Counting them put 28 harmless pull requests in the human column | Intersects the failing names with the required set, always |
-| `gh pr list --json statusCheckRollup` over 60+ pull requests | Returns HTTP 504. A `jq` default then yields zero failures for every row, which reads exactly like a clean repository | Pages a GraphQL query 20 at a time and halves the page on a failure. It writes nothing unless every open pull request came back with all its checks |
+| `gh pr list --json statusCheckRollup` over 60+ pull requests | Returns HTTP 504. A `jq` default then yields zero failures for every row, which reads exactly like a clean repository | Pages a GraphQL query 20 at a time, halving it on a failure. Writes nothing unless every open pull request came back, and each head with over 100 checks passed `every_check`, whose docstring names what it can miss |
 
 `tests/test_the_board_reads_readiness_off_the_required_set.py` pins both, and fails when either
 guard is removed.
@@ -420,9 +420,9 @@ cards. Say so in the footer rather than forcing them to agree.
 The required set, per repository, is the `gh api` call in
 [section 4a](#4a-classify-on-the-required-checks-because-behind-hides-a-red-one).
 
-Open pull requests, per repository, with the check rollup on each head commit. Use the paged GraphQL
-query `OPEN_Q` in `scripts/board/collect.py`. **Do not use `gh pr list --json statusCheckRollup`.**
-Over 60 or more pull requests it returns HTTP 504, as section 4a records.
+Open pull requests and each head's checks: the paged GraphQL query `OPEN_Q` in
+`scripts/board/collect.py`, and `CHECKS_Q` for a head with over 100 checks. **Do not use
+`gh pr list --json statusCheckRollup`.** Over 60 or more pull requests it returns HTTP 504 (4a).
 
 The merge queue, which is the only true reading of what is enqueued:
 
