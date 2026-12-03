@@ -173,13 +173,61 @@ class AReadItCannotTrustStopsTheRun(unittest.TestCase):
         with patch, self.assertRaises(SystemExit):
             collect.open_prs("o", "r")
 
-    def test_truncated_checks_refuse(self):
-        p = pr(GREEN)
-        p["commits"]["nodes"][0]["commit"]["statusCheckRollup"]["contexts"]["pageInfo"] = {
-            "hasNextPage": True}
-        _, patch = self.fake(page([p]))
-        with patch, self.assertRaises(SystemExit):
-            collect.open_prs("o", "r")
+    @staticmethod
+    def over_100():
+        p = pr([run("advisory")])
+        commit = p["commits"]["nodes"][0]["commit"]
+        commit["oid"] = "a" * 40
+        commit["statusCheckRollup"]["contexts"]["pageInfo"] = {"hasNextPage": True}
+        return page([p])
+
+    @staticmethod
+    def checks(nodes, total, more=False, first_id=0, cursor="MTAw"):
+        nodes = [dict(n, id="id%d" % (first_id + i)) for i, n in enumerate(nodes)]
+        return done(json.dumps({"data": {"repository": {"object": {"statusCheckRollup": {
+            "contexts": {"totalCount": total, "nodes": nodes,
+                         "pageInfo": {"hasNextPage": more, "endCursor": cursor}}}}}}}))
+
+    def test_a_required_red_past_the_first_100_checks_is_read(self):
+        # Engine PR 3601 had 124 checks on 2026-12-03 and the board refused every refresh.
+        first = self.checks([run("leg %d" % i) for i in range(99)] + [run("CI gate")], 102, True)
+        rest = self.checks([run("test (ubuntu-latest)", "FAILURE"), run("last")], 102,
+                           first_id=100)
+        calls, patch = self.fake(self.over_100(), first, rest)
+        with patch:
+            got = collect.open_prs("o", "r")
+        self.assertEqual(collect.classify(got[0], REQUIRED)["failing"], ["test (ubuntu-latest)"])
+        self.assertNotIn("cursor=MTAw", calls[1])
+        self.assertIn("cursor=MTAw", calls[2])
+        self.assertTrue(all("oid=" + "a" * 40 in c for c in calls[1:]))
+
+    def test_checks_that_never_read_whole_refuse(self):
+        two = [run("a"), run("b")]
+        partial = json.loads(self.checks(two, 2).stdout)
+        partial["errors"] = [{"message": "timeout"}]
+        shapes = {
+            "a check shifted out of view": [self.checks(two, 4, True),
+                                            self.checks(two, 4, first_id=1)],
+            "the total moved between pages": [self.checks(two, 3, True),
+                                              self.checks(two, 4, first_id=2)],
+            "a page that adds nothing": [self.checks(two, 4, True), self.checks(two, 4, True)],
+            "an HTTP failure": [done(code=1, stderr="HTTP 504")],
+            "data beside an errors list": [done(json.dumps(partial))],
+            "no rollup on the commit": [done('{"data":{"repository":{"object":null}}}')],
+        }
+        for name, read in shapes.items():
+            calls, patch = self.fake(self.over_100(), *read * collect.CHECKS_READS)
+            with self.subTest(name), patch, self.assertRaises(SystemExit) as cm:
+                collect.open_prs("o", "r")
+            self.assertIn("could not get them all", str(cm.exception.code))
+            self.assertEqual(len(calls), 1 + len(read) * collect.CHECKS_READS)
+
+    def test_a_whole_read_after_a_short_one_is_used(self):
+        short = self.checks([run("a")], 2)
+        _, patch = self.fake(self.over_100(), short, self.checks(GREEN, 2))
+        with patch:
+            got = collect.open_prs("o", "r")
+        self.assertEqual(bucket(got[0]), "ready")
 
     def test_an_unreadable_or_empty_required_set_refuses(self):
         for answer in (done(code=1, stderr="HTTP 404: Branch not protected"), done("")):

@@ -440,7 +440,7 @@ OPEN_Q = """query($owner:String!,$name:String!,$first:Int!,$cursor:String){
  repository(owner:$owner,name:$name){pullRequests(states:OPEN,first:$first,after:$cursor){
   totalCount pageInfo{hasNextPage endCursor}
   nodes{number isDraft mergeStateStatus createdAt
-   commits(last:1){nodes{commit{statusCheckRollup{contexts(first:100){pageInfo{hasNextPage}
+   commits(last:1){nodes{commit{oid statusCheckRollup{contexts(first:100){pageInfo{hasNextPage}
     nodes{__typename ...on CheckRun{name status conclusion startedAt}
                      ...on StatusContext{context state createdAt}}}}}}}}}}}"""
 
@@ -465,6 +465,60 @@ def open_page(owner, name, cursor):
     refuse("The open pull request read for %s/%s failed at every page size: %s"
            % (owner, name, err))
 
+# A head whose workflows ran twice can carry more than 100 checks. Engine PR 3601 had 124 on
+# 2026-12-03, and the board refused every refresh while it stayed open.
+CHECKS_Q = """query($owner:String!,$name:String!,$oid:GitObjectID!,$cursor:String){
+ repository(owner:$owner,name:$name){object(oid:$oid){...on Commit{
+  statusCheckRollup{contexts(first:100,after:$cursor){totalCount pageInfo{hasNextPage endCursor}
+   nodes{__typename ...on CheckRun{id name status conclusion startedAt}
+                    ...on StatusContext{id context state createdAt}}}}}}}}"""
+CHECKS_READS = 3
+
+def every_check_once(owner, name, oid):
+    """One paged read of every check on commit `oid`, as (nodes, None) or (None, why it is short).
+
+    Keyed on the commit, not the pull request, so a push between pages cannot mix two heads.
+    """
+    nodes, cursor, totals = {}, None, set()
+    while True:
+        args = ["gh", "api", "graphql", "-f", "query=" + CHECKS_Q, "-F", "owner=" + owner,
+                "-F", "name=" + name, "-f", "oid=" + oid]
+        if cursor:
+            args += ["-f", "cursor=" + cursor]
+        r = subprocess.run(args, capture_output=True, text=True)
+        try:
+            d = json.loads(r.stdout) if r.returncode == 0 else {}
+        except ValueError:
+            d = {}
+        commit = ((d.get("data") or {}).get("repository") or {}).get("object") or {}
+        page = (commit.get("statusCheckRollup") or {}).get("contexts")
+        if d.get("errors") or not page:
+            return None, r.stderr.strip() or json.dumps(d.get("errors"))[:300]
+        before = len(nodes)
+        nodes.update((n["id"], n) for n in page["nodes"])
+        totals.add(page["totalCount"])
+        if not page["pageInfo"]["hasNextPage"]:
+            break
+        # A page that adds nothing would page forever.
+        if len(nodes) == before:
+            return None, "a page added no new check"
+        cursor = page["pageInfo"]["endCursor"]
+    # The cursor is an offset, so a check that appears between pages can shift one out of view.
+    # Distinct ids against one steady total is what shows that nothing was skipped.
+    if totals != {len(nodes)}:
+        return None, "%d distinct checks read against totals %s" % (len(nodes), sorted(totals))
+    return list(nodes.values()), None
+
+def every_check(owner, name, number, oid):
+    """Every check on a head with more than 100, or a refusal. A short read is never used."""
+    why = ""
+    for _ in range(CHECKS_READS):
+        nodes, why = every_check_once(owner, name, oid)
+        if nodes is not None:
+            return nodes
+    refuse("%s/%s #%d has more than 100 checks and %d reads could not get them all: %s"
+           % (owner, name, number, CHECKS_READS, why))
+
 def open_prs(owner, name):
     prs, cursor, total = [], None, None
     while True:
@@ -484,8 +538,8 @@ def open_prs(owner, name):
             refuse("%s/%s #%d has no head commit in the read." % (owner, name, p["number"]))
         roll = heads[0]["commit"]["statusCheckRollup"]
         if roll and roll["contexts"]["pageInfo"]["hasNextPage"]:
-            refuse("%s/%s #%d has more than 100 checks; the rest were not read."
-                   % (owner, name, p["number"]))
+            roll["contexts"] = {"pageInfo": {"hasNextPage": False}, "nodes": every_check(
+                owner, name, p["number"], heads[0]["commit"]["oid"])}
     return prs
 
 # One re-read per pass, a few passes, a short wait between. The recompute is quick; what it is
