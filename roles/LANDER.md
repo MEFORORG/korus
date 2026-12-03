@@ -378,8 +378,8 @@ The six Q2 conditions:
 | 3. The final head | It gets a new code review at `xhigh` by such an agent. |
 | 4. No owner route applies | None of the cases in the next table holds, and someone independent of the deciding seat can confirm that none does. The deciding seat's say-so alone is not enough. |
 | 5. Owner visibility, before acting | The decision is logged first with `decision.ps1`, as class C, citing this section by name and tagged `refusal-affected-work`. The tag goes in `-Note` until `decision.ps1` has a tag field. |
-| 5. Until the digest lists them | The daily digest is to list every record with that tag. Until it has that section, the seat lists each such record in its end-of-turn report. |
-| 5. When the listing stops | Only once the digest shows every record so tagged, those tagged in `-Note` included. |
+| 5. Telling the owner | The seat reports each such record once, in its next report, in plain words: the pull request, what was refused, what was decided, and how to undo it. Owner instruction 2026-12-03: *"list once, and apply it to every seat"*. |
+| 5. After that | The seat does not repeat the record. It stays in the decision log. If the owner asks, list every record in plain words. |
 | 6. Recurrence brake | A second workaround traced to the same brief, skill or agent type within 14 days sends Q2 for that source back to the owner. |
 | 6. Cause fixed | The owner judges when the cause is fixed. Until then that source's Q2 stays the owner's. |
 
