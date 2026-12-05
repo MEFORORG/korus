@@ -843,13 +843,16 @@ not need these.
 | Hand down readings, not conclusions | If you tell a worker what you concluded, it will apply your conclusion and its own correct evidence will lose. That has happened. Mark a conclusion as yours, and say what the worker should do if it does not hold. |
 | Every brief carries the plain-command and refusal rules (added 2026-12-05) | A review brief included. Paste the rules of [BUILDER.md](BUILDER.md), *One plain command per shell call, and a refusal ends that act*, the refusal list among them. A worker may never see that file. |
 | Where the worker runs a review | The brief also carries the argument line, whole: `BUILDER.md` 4c, *The argument line carries the rules to every fork*. |
-| Every brief carries the scratch rules | A worker writes scratch files only under its session's scratchpad directory or in its own worktree, never in another worktree by any route. |
-| The scratch rules, for another ref | A worker never runs `git worktree add` to read one. It reads another ref with `git show <ref>:<path>`. |
-| Expect the cost | A Builder whose command was refused reports less work, and that is correct. Do not brief around it. |
+| Every brief carries the scratch rules | A subagent writes scratch files only under its session's scratchpad directory. It never writes into another worktree, by any route. |
+| The scratch rules, for a reviewer | It never runs `git worktree add`. It reads another ref with `git show <ref>:<path>`, or `git archive <ref>` into the scratchpad. For a tree of its own it runs as an `isolation: worktree` subagent and stays inside it. |
+| Expect the cost | *Carry each Builder's refusal list, verbatim*, the row *A report that names less work after a refusal*. Do not brief around it. |
 
 **ADDED 2026-12-05: the five rows from *Every brief carries the plain-command and refusal rules*
 down.** Owner approval that day in the Lander's chat, record d20261205T214656132-e45c7c. A Manager
 wrote the text, record d20261205T220008981-344c59. `BUILDER.md` holds the rules once.
+
+**The two scratch rows are older than that approval.** They restate an owner instruction of
+2026-11-29, relayed in a Manager's brief. This repository held no copy of it until these rows.
 
 ### 5a. The careful, least-privilege tool grant is the broken one
 

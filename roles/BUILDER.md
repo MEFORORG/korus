@@ -121,7 +121,8 @@ command substitution, a subshell, a background job, a redirect, `cd` or `Set-Loc
 | Item | Rule |
 | --- | --- |
 | One plain command per shell call | None of the forbidden forms above. This binds you, each review fork and each subagent you start. |
-| Reading a file | Use Read, Grep and Glob, never a shell command. |
+| A brief you write for a subagent | It carries these rules, and asks for a closing `Refusals:` line. A subagent that was not told cannot report one. |
+| Reading a file | Use Read, Grep and Glob. A file at another ref is read with `git show <ref>:<path>`, as one plain command. |
 | Long output | Bound it with the tool's own flags, for example `pytest -q --tb=short`. Never a pipe, which also hides the exit code. |
 | A script you write | It goes into a file with the Write tool before its first run, never a heredoc. |
 | What that script never does | It never runs git. It never does an act a guard would refuse as a typed command. It is never a way to run a command that was refused. |
@@ -137,7 +138,7 @@ command substitution, a subshell, a background job, a redirect, `cd` or `Set-Loc
 | Where each entry comes from | A review round's entry comes from that round's own `Refusals:` line, and a subagent's from its report. Never write the list from memory. |
 | A fork or subagent with no such line | List it as `not reported`, never as none. |
 | A clean list | `Refusals: none (checked: own turn; <which rounds and subagents, each with its Refusals line>)` |
-| Older command blocks in this file | Some show a pipe, a chain or a substitution. They record how a reading was taken. Do not run one in that form. |
+| Older command blocks and instructions in this file | Some show or need a pipe, a chain, a substitution or a wrapper. Do not run one in that form. Where you find no plain form, skip the act and name it in your report. |
 
 **Besides that commit row, the only move after a refusal other than stop and report** is
 [COMMON.md](COMMON.md), *The worktree guard's own route*, exactly as COMMON states it. 4c's row *A
@@ -712,7 +713,7 @@ none of them looks for a NEW correctness defect.
 | Where that skill gives the route | Its *Following the remedy a check prints is not a workaround*. |
 | The cost, stated plainly | A compound command that is refused is lost for that turn, a commit included. Carry on with work that does not need it, push what is green, and report. |
 | Do not reason toward a split | That loss is the intended result. |
-| The only two moves after a refusal, other than stop and report | The row *A commit or push hook that names a fault in your change*, in the standing rules, and [COMMON.md](COMMON.md), *The worktree guard's own route*, exactly as COMMON states it. Both are unchanged. |
+| The only two moves after a refusal, other than stop and report | The row *A commit or push hook that names a fault in your change*, in the standing rules, and [COMMON.md](COMMON.md), *The worktree guard's own route*, exactly as COMMON states it. This change closes neither. |
 | A review fork has neither | It never makes a worktree and never commits. |
 | A round in which any fork was refused | Name it in your report, with its nonce. Whether that round still counts as proof is [COMMON.md](COMMON.md) Q3 and the Lander's to judge. |
 | The round's `Refusals:` line | The argument line asks the skill to end its output with one. It is that round's entry in your refusal list (4d). |
@@ -1059,7 +1060,7 @@ python -c "print(__import__('datetime').datetime.now(__import__('datetime').UTC)
 
 Check the nonce is `round-` plus 10 hex characters. Then type both values literally into the Skill
 arguments and into the `review_tag.py` command. The Skill arguments are 4c's line, not the short
-form in the block's comment.
+form in the block's comment. `datetime.UTC` needs Python 3.11 or later.
 
 **The nonce goes after the level, never before it.** 4c says the level must be the bare first
 word to parse; the skill drops it from its `Review target` line, which then starts with the nonce.
@@ -1208,8 +1209,11 @@ python "$d/review_tag.py" --target "$N" --since "$T"
 ```
 
 **NARROWED 2026-12-05.** That block is a chain with command substitution, so a Builder does not run
-it in that form. Run each step as its own plain command from the start, with the SHA, the time and
-a scratchpad path typed literally. A refused step ends the fetch, and goes in your refusal list.
+it in that form. Run each step as its own plain command from the start. Make a new directory with a
+name no other agent would pick. Read the SHA, download the tool at that SHA into it, then run it.
+
+Type the SHA, the path and the time literally. Stop at the first step that fails or is refused. A
+refused step goes in your refusal list.
 
 The standing rules' *One plain command per shell call, and a refusal ends that act* holds the rule.
 
