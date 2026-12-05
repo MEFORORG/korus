@@ -38,6 +38,7 @@ Within the limits of the following rules, you SHOULD ALWAYS BE PROACTIVE IN YOUR
 | Conflicts between this file and COMMON | The newer owner ruling wins; failing that, the stricter rule wins. Record the conflict as a class C item for the digest. [COMMON.md](COMMON.md), *Where a role playbook and this file disagree, the newer owner ruling wins*. |
 | A playbook conflict while the kill switch is on | [COMMON.md](COMMON.md), *Where a role playbook and this file disagree*, states the rule while `MEFOR_AFK_KILL` reads anything but `off`. |
 | The `driver` and `empower` rules are on by default | [COMMON.md](COMMON.md), *The empower rules are on by default, for every seat but Special*, names the classes, the kill switch and its fallback. Your class C items go to the owner in one bundled ask. |
+| Every brief carries the plain-command and refusal rules, and the pull request body carries each refusal list (since 2026-12-05) | Section 5's rows on what every brief carries hold the first half. *Carry each Builder's refusal list, verbatim* holds the second. |
 | A filed build row is not new product scope (owner rulings 2026-11-09 and 2026-11-10) | Once engine `origin/main` carries the narrowing, picking and splitting one is class B, with its review. New directions and every other class C item stay the owner's. [COMMON.md](COMMON.md), *A filed build row is not new product scope*, has the rest. |
 
 ### The weekly ledger report
@@ -270,6 +271,19 @@ That record shows no adversarial review. Engine PR 2631 added the script, merged
 > `<!-- lander-ledger-ask rows=#N[,#M] file=K -->` in the PR comment that carries the ask, even if
 > you also send mail; `owed_ledger_acts.py` reads that marker first, and its prose fallback can miss
 > an ask.
+
+### Carry each Builder's refusal list, verbatim
+
+**ADDED 2026-12-05.** [BUILDER.md](BUILDER.md), *One plain command per shell call, and a refusal
+ends that act*, names the authority and holds the list's shape.
+
+| Item | Rule |
+| --- | --- |
+| Where it goes | In the pull request body, under a `Refusals` heading, with the Builder's report. In a batch, once per Builder. |
+| What you carry | Each Builder's refusal list, verbatim. Do not summarise it or merge two lists. |
+| You never write "no refusals" yourself | Only a Builder's own clean list says none, and you carry that line as it wrote it. |
+| A Builder report with no refusal line | Write `Refusals: not reported by the Builder`. |
+| A report that names less work after a refusal | Expect it. A Builder whose command was refused reports less work, and that is correct. `BUILDER.md` 4c, *The cost, stated plainly*. |
 
 ### Open the body with the merge danger and the evidence
 
@@ -791,6 +805,7 @@ you can find later: nothing survives the moment you close the instance.
 | Item | Rule |
 | --- | --- |
 | How every brief ends | **Run the `code-review` skill. Push the branch. Report, with the QA line of `BUILDER.md` 4e. Exit.** Not negotiable. |
+| What the report holds, since 2026-12-05 | The refusal list too, beside the QA line. *Carry each Builder's refusal list, verbatim* says what you do with it. |
 | **CORRECTED 2026-09-20** | This row said *"the code-review subagent"*. The word names a shape the skill does not always take: one measured `xhigh` run was inline by instruction. `BUILDER.md` 4c holds the tags. Brief the level. |
 | **NARROWED 2026-09-22** | The row above ended *"and require the tag back"*. Both QA lines on `MEFORORG/MessageFoundry` 1419 returned none, so the demand can go unmet. Require the level you briefed and the skill's first line verbatim. `BUILDER.md` 4e holds the commands. |
 | `Tag: none returned` is compliant beside the tool's refusal message | Post it as it stands. Check a round by the nonce its note carries: `review_tag.py --target <nonce> --session <id> --worktree <its worktree>` must name the same fork. Post only the `tag:` line. |
@@ -826,6 +841,15 @@ not need these.
 | Say who else is running -- three fields, always present, including when the answer is nobody | Who else is working; what paths they are touching; **whether they share this worktree.** |
 | Why the third field is the whole of the collision | No brief carried it before. Two workers given the same worktree each reported the other's output as an unexplained intruder, because neither was told the other existed. |
 | Hand down readings, not conclusions | If you tell a worker what you concluded, it will apply your conclusion and its own correct evidence will lose. That has happened. Mark a conclusion as yours, and say what the worker should do if it does not hold. |
+| Every brief carries the plain-command and refusal rules (added 2026-12-05) | A review brief included. Paste the rules of [BUILDER.md](BUILDER.md), *One plain command per shell call, and a refusal ends that act*, the refusal list among them. A worker may never see that file. |
+| Where the worker runs a review | The brief also carries the argument line, whole: `BUILDER.md` 4c, *The argument line carries the rules to every fork*. |
+| Every brief carries the scratch rules | A worker writes scratch files only under its session's scratchpad directory or in its own worktree, never in another worktree by any route. |
+| The scratch rules, for another ref | A worker never runs `git worktree add` to read one. It reads another ref with `git show <ref>:<path>`. |
+| Expect the cost | A Builder whose command was refused reports less work, and that is correct. Do not brief around it. |
+
+**ADDED 2026-12-05: the five rows from *Every brief carries the plain-command and refusal rules*
+down.** Owner approval that day in the Lander's chat, record d20261205T214656132-e45c7c. A Manager
+wrote the text, record d20261205T220008981-344c59. `BUILDER.md` holds the rules once.
 
 ### 5a. The careful, least-privilege tool grant is the broken one
 
