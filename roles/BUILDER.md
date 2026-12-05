@@ -130,19 +130,20 @@ command substitution, a subshell, a background job, a redirect, `cd` or `Set-Loc
 | At any refusal of a tool call | By a hook, guard, classifier, permission rule or the sandbox: stop that act and report it. No split, no reroute, no retry. |
 | What a split or a reroute is | 4c's row *A fork or a Builder that is refused* lists the forms, for you and for a review fork alike. |
 | A commit or push hook that names a fault in your change | At least lint, format, the ledger gate and the claim gate. It refuses that commit, and that commit stops. A commit of corrected content is a new act. |
-| What makes it corrected | The fix must change the committed content. Changing how the command is written is the dropped split route. |
+| What makes it corrected | The fix must change the committed content or the commit message. A commit-msg hook, such as the claim gate or the trailer rule, names a fault in the message. Changing how the command is written is the dropped split route. |
 | What is never a fix | Editing the check: a `noqa`, an ignore list, hook config, `--no-verify`. |
 | It is still a refusal | List it in the refusal list, though the corrected commit went through. |
 | The refusal list | Your report lists every refusal that you, each fork and each subagent received: which check refused, when, what kind of act, and whether the agent stopped. |
+| Every fork, helper and subagent | Each ends its report with a `Refusals:` line: which check, when, what kind of act, and whether it stopped. Or none. |
 | What the list leaves out | The refused command's text, and any output. |
 | Where each entry comes from | A review round's entry comes from that round's own `Refusals:` line, and a subagent's from its report. Never write the list from memory. |
 | A fork or subagent with no such line | List it as `not reported`, never as none. |
 | A clean list | `Refusals: none (checked: own turn; <which rounds and subagents, each with its Refusals line>)` |
 | Older command blocks and instructions in this file | Some show or need a pipe, a chain, a substitution or a wrapper. Do not run one in that form. Where you find no plain form, skip the act and name it in your report. |
 
-**Besides that commit row, the only move after a refusal other than stop and report** is
-[COMMON.md](COMMON.md), *The worktree guard's own route*, exactly as COMMON states it. 4c's row *A
-review fork has neither* says who lacks both.
+**The split route is the only thing this section drops.** Three moves are unchanged: the corrected
+commit above, [COMMON.md](COMMON.md), *The worktree guard's own route*, and the `empower` skill's
+*Reads after a form refusal*. 4c's row *What is unchanged after a refusal* holds them.
 
 ### The Dispatcher, the Liaison and the Console are retired; the Manager holds all three
 
@@ -491,7 +492,8 @@ Never repeat a refused push; a push corrected for the fault a hook named is a ne
 Builder still stops at any refusal. Q1 is in [COMMON.md](COMMON.md), *A refusal stops the act: Q1
 and Q3*.
 
-**TIGHTENED 2026-12-05.** A push or commit is corrected only when its content changed. A command
+**TIGHTENED 2026-12-05.** A push or commit is corrected only when its content or its commit message
+changed. A command
 refused for its form is not split or rewritten. *One plain command per shell call, and a refusal
 ends that act* holds both rules.
 
@@ -708,15 +710,16 @@ none of them looks for a NEW correctness defect.
 | The review-standards arguments in MessageFoundry | The block under *The argument line carries the rules to every fork*, on one line, with `<sha>` typed literally. |
 | The arguments where there is no review-standards file | The same line without the clause that runs from `; read docs/REVIEW-STANDARDS.md` to `and apply its rules`. Korus is such a repository. |
 | Do not shorten the line | It carries the rules to every fork. |
-| A fork or a Builder that is refused | It stops that act. It does not split the command, move it into a script file, change the path, use another tool for it, hand it to another agent, or retry. |
-| A refusal of form is final for that act | For a Builder and for a review fork. This drops, on purpose, the printed-remedy split route that the `empower` skill's first limit would otherwise allow. |
+| A fork or a Builder that is refused | It stops that act. It does not split the command, move it into a script file, change the path, use another tool to run it, hand it to another agent, or retry. |
+| A refusal of form is final for that act | For a Builder and for a review fork. This drops, on purpose, the printed-remedy split route that the `empower` skill's first limit would otherwise allow. It drops nothing else. |
 | Where that skill gives the route | Its *Following the remedy a check prints is not a workaround*. |
 | The cost, stated plainly | A compound command that is refused is lost for that turn, a commit included. Carry on with work that does not need it, push what is green, and report. |
 | Do not reason toward a split | That loss is the intended result. |
-| The only two moves after a refusal, other than stop and report | The row *A commit or push hook that names a fault in your change*, in the standing rules, and [COMMON.md](COMMON.md), *The worktree guard's own route*, exactly as COMMON states it. This change closes neither. |
-| A review fork has neither | It never makes a worktree and never commits. |
+| What is unchanged after a refusal | The standing rules' row *A commit or push hook that names a fault in your change*. [COMMON.md](COMMON.md), *The worktree guard's own route*, exactly as COMMON states it. The read exception in the next row. |
+| Reading the same files afterwards stays allowed | With Read, Grep or Glob, as the `empower` skill's *Reads after a form refusal* states it (owner edit 2026-12-04). That skill holds the conditions. |
+| A review fork has only the read exception | It never makes a worktree and never commits. |
 | A round in which any fork was refused | Name it in your report, with its nonce. Whether that round still counts as proof is [COMMON.md](COMMON.md) Q3 and the Lander's to judge. |
-| The round's `Refusals:` line | The argument line asks the skill to end its output with one. It is that round's entry in your refusal list (4d). |
+| The round's `Refusals:` line | The argument line asks the skill to end its report with one, and to list a silent helper as not reported. It is that round's entry in your refusal list (4d). |
 | A finding is a claim | Check it against the diff yourself. Reject a wrong one and give the reason. |
 | Record the rejection | A reader cannot tell a rejected finding from one nobody read. |
 | Empty is a result | The skill is told not to pad. Report that it ran and found nothing. |
@@ -838,7 +841,7 @@ ends that act*, which names the authority. The arguments are this one line. `<sh
 40-character value you read with `git rev-parse origin/main`, typed literally.
 
 ```
-xhigh round-<hex> Review this branch's diff against origin/main; read docs/REVIEW-STANDARDS.md as it stands at <sha> (run git show <sha>:docs/REVIEW-STANDARDS.md) and apply its rules. Rules for you and every agent you start: read files with Read, Grep and Glob; each shell call is one plain command, with no chaining, pipe, loop, heredoc or here-string, command substitution, subshell, background job, redirect, cd or Set-Location, and no bash -c, sh -c, cmd /c or pwsh -Command wrapper; run no git fetch; write nothing outside the scratchpad directory your system prompt names; never enter another session's worktree; at any refusal by a hook, guard, classifier, permission rule or the sandbox, stop that act, with no split, no reroute and no retry. Give each agent you start the text from "read files with Read" to "no retry", and never this line's opening or its round tag. End your output with one line: Refusals: none (checked: own turn and each helper's report), or one entry per refusal naming the check, the kind of act, and whether the agent stopped.
+xhigh round-<hex> Review this branch's diff against origin/main; read docs/REVIEW-STANDARDS.md as it stands at <sha> (run git show <sha>:docs/REVIEW-STANDARDS.md) and apply its rules. Rules for you and every agent you start: read files with Read, Grep and Glob; each shell call is one plain command, with no chaining, pipe, loop, heredoc or here-string, command substitution, subshell, background job, redirect, cd or Set-Location, and no bash -c, sh -c, cmd /c or pwsh -Command wrapper; run no git fetch; write nothing outside the scratchpad directory your system prompt names; never enter another session's worktree; at any refusal by a hook, guard, classifier, permission rule or the sandbox, stop that act, with no split, no reroute and no retry, though reading the same files afterwards with Read, Grep or Glob stays allowed; end your report with one Refusals line: none (checked: own turn and each helper's report), or one entry per refusal naming the check, the time, the kind of act and whether the agent stopped, with a helper that gave no such line listed as not reported. Give each agent you start the text from "read files with Read" to "listed as not reported", and never this line's opening or its round tag.
 ```
 
 **What the two changed rows read before.** First the opening sentence of *Which copy of the

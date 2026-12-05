@@ -20,7 +20,9 @@ pull request (PR), label it `qa` with the Builder's QA line under it, and hand i
 - Its own PR: a red-`main` fix, a security control, an ADR supersession, an ordering constraint.
 - An item that is red or conflicts goes back to a Builder. Never write that resolution yourself.
 
-Each brief names the backlog number, the worktree, and the code-review effort level.
+Each brief names the backlog number, the worktree, and the code-review effort level. Since
+2026-12-05 it also carries `roles/BUILDER.md`, *One plain command per shell call, and a refusal ends
+that act*.
 
 You are the only seat the Owner talks to. Other seats route Owner traffic here, and you carry it both
 ways. `roles/COMMON.md`, *The owner reads by sampling*, holds the two exceptions.
