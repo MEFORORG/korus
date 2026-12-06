@@ -35,6 +35,10 @@ COMMON has two routes after a refusal, and no others:
 
 A classifier, permission-rule or sandbox refusal has no such fix: stop.
 
+Added 2026-12-05: a Builder and a review fork have a tighter rule. It is in
+[BUILDER.md](https://claude-multisession.pages.dev/roles/BUILDER.md), *One plain command per shell
+call, and a refusal ends that act*, and it wins over this page for those two.
+
 The classifier's own refusal text says you may try other tools. Do not. Q1 binds first.
 
 COMMON, *A refusal you meet*: "Report it as it happens: the time, the kind, and whether you stopped.
@@ -68,6 +72,10 @@ variable path. Some aimed git at another folder, or set git configuration.
 **Brief line.** "You run under worktree isolation. If the isolation check refuses a command, stop and
 report, unless a hook or guard names the fault; then fix that fault and run the corrected act. Do not
 hide or split text to get a refused command past the check."
+
+Added 2026-12-05: do not paste that line into a Builder's or a review fork's brief. For those two a
+refusal of form has no fix-and-rerun route. Paste the rules of `roles/BUILDER.md`, *One plain command
+per shell call, and a refusal ends that act*.
 
 ## 2. A subagent calls the task list or wrap-up
 

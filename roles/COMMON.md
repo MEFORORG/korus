@@ -808,6 +808,7 @@ rule.** They bind even when the kill switch turns the standing delegation off.
 | What that route covers | Nothing else. Not any other refusal, nor a message that does not give that route. It allows no different route or place, no other agent, and no change to the check. |
 | Whose rule that is | The owner's, not a `/driver` decision: owner rulings of 2026-12-01 UTC, records d20261201T015508328-0a24ac and d20261201T015528994-7ae4c4. A repair Builder still stops at any refusal. |
 | What limits it | Record 7ae4c4 limits what is written here to the worktree guard, though 0a24ac's wording is broader. |
+| A Builder and a review fork, since 2026-12-05 | Neither splits a command after a refusal of form. [BUILDER.md](BUILDER.md), *One plain command per shell call, and a refusal ends that act*, holds the rule, and what it leaves unchanged. *The worktree guard's own route* is unchanged. |
 | Q3. It is never proof | Output of a refused act, or of a workaround, never counts as proof: not as a review, a test or a trace. |
 | Q2 | When work a refusal touched may stay is in [LANDER.md](LANDER.md), *Work a refusal touched*. |
 

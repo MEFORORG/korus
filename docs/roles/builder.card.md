@@ -30,6 +30,8 @@ that seat is answered in the next Builder's brief, never in this session.
 - Do not merge. The Lander always owns merging.
 - Never use `--no-verify` or rename files to evade a gate. Fix the cause or report that you could not.
 - Never route work to retired seats. The Dispatcher is retired; use the Manager that briefed you.
+- Since 2026-12-05: follow `roles/BUILDER.md`, *One plain command per shell call, and a refusal ends
+  that act*. It also holds the refusal list your report carries.
 
 ## Its authority
 

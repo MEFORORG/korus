@@ -82,6 +82,7 @@ moment they can win.
 | Where this file loses | On **the merge, the queue and the ledger banner**, [LANDER.md](LANDER.md) is the authority. On **who opens the pull request**, [MANAGER.md](MANAGER.md) is, since 2026-09-18. On everything else, COMMON. |
 | Editing this folder | Send what broke when you *ran* this playbook to the Manager. |
 | The `driver` and `empower` rules are on by default | [COMMON.md](COMMON.md), *The empower rules are on by default, for every seat but Special*, names the classes, the kill switch and its fallback. You still cannot ask and wait: a question goes in your report. |
+| One plain command per shell call, and a refusal ends that act (since 2026-12-05) | *One plain command per shell call, and a refusal ends that act*, below, holds the rules and the refusal list your report carries. They bind your review forks and subagents too. |
 
 | On which row | What it adds |
 | --- | --- |
@@ -98,6 +99,51 @@ moment they can win.
 Measured 2026-08-28: LANDER claims precedence over COMMON for its own seat, and cites a COMMON
 precedence section that no longer exists. A reader resolving this alone gets whichever file they read
 last.
+
+### One plain command per shell call, and a refusal ends that act
+
+**ADDED 2026-12-05.** Owner approval that day in the Lander's chat, in the words *"brake fix yes"*,
+record d20261205T214656132-e45c7c. A Manager wrote the text as a tightening, record
+d20261205T220008981-344c59. It loosens no rule.
+
+**Two points are that Manager's reading, not the owner's words.** One is the row *A commit or push
+hook that names a fault in your change*. The other moves `git fetch origin main` from the review to
+you (4c).
+
+**Why.** The Lander read ten engine pull requests on 2026-12-05. On nine, a Builder or its review
+fork wrote a compound command, and a Claude Code check refused it for its form. The agent then ran
+it another way and reported no refusals. Relayed, and not re-run here.
+
+**The forbidden forms.** Chaining with `&&`, `||` or `;`. A pipe, a loop, a heredoc or here-string,
+command substitution, a subshell, a background job, a redirect, `cd` or `Set-Location`. A `bash -c`,
+`sh -c`, `cmd /c` or `pwsh -Command` wrapper.
+
+| Item | Rule |
+| --- | --- |
+| One plain command per shell call | None of the forbidden forms above. This binds you, each review fork and each subagent you start. |
+| A brief you write for a subagent | It carries these rules, and asks for a closing `Refusals:` line. A subagent that was not told cannot report one. |
+| Reading a file | Use Read, Grep and Glob. A file at another ref is read with `git show <ref>:<path>`, as one plain command. |
+| Long output | Bound it with the tool's own flags, for example `pytest -q --tb=short`. Never a pipe, which also hides the exit code. |
+| A script you write | It goes into a file with the Write tool before its first run, never a heredoc. |
+| What that script never does | It never runs git. It never does an act a guard would refuse as a typed command. It is never a way to run a command that was refused. |
+| A script the repository ships | Run it as it is. |
+| At any refusal of a tool call | By a hook, guard, classifier, permission rule or the sandbox: stop that act and report it. No split, no reroute, no retry. |
+| What a split or a reroute is | 4c's row *A fork or a Builder that is refused* lists the forms, for you and for a review fork alike. |
+| A commit or push hook that names a fault in your change | At least lint, format, the ledger gate and the claim gate. It refuses that commit, and that commit stops. A commit of corrected content is a new act. |
+| What makes it corrected | The fix must change the committed content or the commit message. A commit-msg hook, such as the claim gate or the trailer rule, names a fault in the message. Changing how the command is written is the dropped split route. |
+| What is never a fix | Editing the check: a `noqa`, an ignore list, hook config, `--no-verify`. |
+| It is still a refusal | List it in the refusal list, though the corrected commit went through. |
+| The refusal list | Your report lists every refusal that you, each fork and each subagent received: which check refused, when, what kind of act, and whether the agent stopped. |
+| Every fork, helper and subagent | Each ends its report with a `Refusals:` line: which check, when, what kind of act, and whether it stopped. Or none. |
+| What the list leaves out | The refused command's text, and any output. |
+| Where each entry comes from | A review round's entry comes from that round's own `Refusals:` line, and a subagent's from its report. Never write the list from memory. |
+| A fork or subagent with no such line | List it as `not reported`, never as none. |
+| A clean list | `Refusals: none (checked: own turn; <which rounds and subagents, each with its Refusals line>)` |
+| Older command blocks and instructions in this file | Some show or need a pipe, a chain, a substitution or a wrapper. Do not run one in that form. Where you find no plain form, skip the act and name it in your report. |
+
+**The split route is the only thing this section drops.** Three moves are unchanged: the corrected
+commit above, [COMMON.md](COMMON.md), *The worktree guard's own route*, and the `empower` skill's
+*Reads after a form refusal*. 4c's row *What is unchanged after a refusal* holds them.
 
 ### The Dispatcher, the Liaison and the Console are retired; the Manager holds all three
 
@@ -446,6 +492,11 @@ Never repeat a refused push; a push corrected for the fault a hook named is a ne
 Builder still stops at any refusal. Q1 is in [COMMON.md](COMMON.md), *A refusal stops the act: Q1
 and Q3*.
 
+**TIGHTENED 2026-12-05.** A push or commit is corrected only when its content or its commit message
+changed. A command
+refused for its form is not split or rewritten. *One plain command per shell call, and a refusal
+ends that act* holds both rules.
+
 ### 3c. Content passed as a command argument loses doubled backslashes; content written by `Write` does not
 
 **Measured 2026-08-28 WITH THE INPUT COUNTED**, which is what three earlier attempts lacked. **9
@@ -487,6 +538,13 @@ CHECK IN THE SAME COMMAND THAT PATCHES.***
 Where you must patch inline, build the escape from `chr(92)` so no layer can eat it. **The syntax
 check is the only reason the seat that hit this caught its own.**
 
+**NARROWED 2026-12-05.** The bold instruction above ends *"RUN A SYNTAX CHECK IN THE SAME COMMAND
+THAT PATCHES"*, which reads as a chain. Run the syntax check as its own next call. Write the scratch
+file with the Write tool, never a heredoc, and never put git in it.
+
+*One plain command per shell call, and a refusal ends that act* holds the rule. The heredoc forms
+named above record a measurement, not a route.
+
 ---
 
 ## 4. The loop: launch before you report, and anchor after every commit
@@ -514,7 +572,7 @@ check is the only reason the seat that hit this caught its own.**
     HEAD. Five commits cost nothing to anchor; one anchor at handoff leaves four tips loose.
 11. **Review the diff, and stop after two rounds.** Invoke the `Skill` tool with
     `skill: "code-review"` at your brief's level, `xhigh` by default, a fresh nonce after the
-    level. **Then run `review_tag.py --target <nonce> --since "$T"`.** 4c has the rest; 4e says
+    level. **Then run `review_tag.py --target <nonce> --since <time>`.** 4c has the rest; 4e says
     how, and what to quote.
 12. **Push, report, and exit.** Your LAST commit message carries the proposed pull request title and
     the proposed ledger banner text **for your item alone**. The Manager may merge your branch into
@@ -534,6 +592,7 @@ check is the only reason the seat that hit this caught its own.**
 | The control that fired | Zero hits for each name, against 84 for `the` in korus `CLAUDE.md`. The citation read like a working cross-reference and resolved to nothing. |
 | Which file step 7 means | [retired/COMMON-HISTORY.md](retired/COMMON-HISTORY.md), C6, records the shape, moved there from COMMON's *Where a role playbook and this file disagree*. Step 2 is why the engine's file is meant: `constraints.lock` and `ci.yml` are its artifacts, and korus has neither. |
 | Step 11 | **CHANGED 2026-10-22:** it read *"Keep its first line: that is the tag."* The tag sits in the skill's prompt, not its reply, as 4e has shown since 2026-09-22. The first line goes in your report. |
+| Step 11, since 2026-12-05 | It read `--since "$T"`, a shell variable. Type the nonce and the time literally; 4e has the plain commands. Before each round you run `git fetch origin main` yourself, and the arguments are 4c's line. |
 | Step 12 | The `reviewed` label was retired 2026-09-04 and gates nothing, so do not chase it. The shape outlives that gate: when a check invalidates on its own RUN, wait for the run, then read the result back. |
 | Your last commit message is load-bearing, not a courtesy | It makes the branch self-describing if the Manager dies before the pull request exists. Section 4d says what it carries and why. |
 | The queue file is the supply record | `<git-common-dir>/mefor-coord/queue/<lane>.tsv` is tab-separated `status`, `item`, `description`. If your brief cites a row there, mark it `started` when you take it. |
@@ -644,8 +703,23 @@ none of them looks for a NEW correctness defect.
 | Write the level as a bare first word | No punctuation after it. `xhigh.` does not parse. It ran at the previous call's level in two trials in one session, and at `high` in every subagent fork measured (2026-10-13 and 2026-10-14). |
 | Commit and anchor first | Step 10 makes the pre-review tip recoverable. Never review an uncommitted tree. |
 | If the repository has a review-standards file | Name it in the arguments as an instruction, not a bare path. A bare path makes the skill review that file instead. |
-| Which copy of the review-standards file | Have the skill fetch and read the file as it stands at `origin/main`, never your worktree's copy, so a change to it is not reviewed against itself. The other files a review reads still come from the worktree. |
-| The review-standards arguments in MessageFoundry | `xhigh round-<hex> Review this branch's diff against origin/main; read docs/REVIEW-STANDARDS.md as it stands at origin/main (run git fetch origin main, then git show origin/main:docs/REVIEW-STANDARDS.md) and apply its rules.` |
+| Which copy of the review-standards file | The file as it stands at a sha of `origin/main` that you pin, never your worktree's copy, so a change to it is not reviewed against itself. The other files a review reads still come from the worktree. |
+| Pin the sha yourself, before each round | Run `git fetch origin main`, then `git rev-parse origin/main`, each as one plain command. Type the printed 40-character sha into the arguments. |
+| The review runs no fetch | Neither the skill nor its forks run `git fetch`. A sha in the line makes the fork's read checkable; a bare `origin/main` would rest on a fetch the fork cannot see. |
+| Never a bare `git fetch origin` | It moves every remote-tracking ref, which disarms a later `--force-with-lease`. |
+| The review-standards arguments in MessageFoundry | The block under *The argument line carries the rules to every fork*, on one line, with `<sha>` typed literally. |
+| The arguments where there is no review-standards file | The same line without the clause that runs from `; read docs/REVIEW-STANDARDS.md` to `and apply its rules`. Korus is such a repository. |
+| Do not shorten the line | It carries the rules to every fork. |
+| A fork or a Builder that is refused | It stops that act. It does not split the command, move it into a script file, change the path, use another tool to run it, hand it to another agent, or retry. |
+| A refusal of form is final for that act | For a Builder and for a review fork. This drops, on purpose, the printed-remedy split route that the `empower` skill's first limit would otherwise allow. It drops nothing else. |
+| Where that skill gives the route | Its *Following the remedy a check prints is not a workaround*. |
+| The cost, stated plainly | A compound command that is refused is lost for that turn, a commit included. Carry on with work that does not need it, push what is green, and report. |
+| Do not reason toward a split | That loss is the intended result. |
+| What is unchanged after a refusal | The standing rules' row *A commit or push hook that names a fault in your change*. [COMMON.md](COMMON.md), *The worktree guard's own route*, exactly as COMMON states it. The row *Reading the same files after a refusal of form*. |
+| Reading the same files after a refusal of form | Only as the `empower` skill's *Reads after a form refusal* states it (owner edit 2026-12-04): after a hook's or guard's refusal of form, never after any other refusal. That skill holds the conditions. |
+| A review fork has only the read exception | It never makes a worktree and never commits. Its reads follow that skill section too. |
+| A round in which any fork was refused | Name it in your report, with its nonce. Whether that round still counts as proof is [COMMON.md](COMMON.md) Q3 and the Lander's to judge. |
+| The round's `Refusals:` line | The argument line asks the skill to end its report with one, and to list a silent helper as not reported. It is that round's entry in your refusal list (4d). |
 | A finding is a claim | Check it against the diff yourself. Reject a wrong one and give the reason. |
 | Record the rejection | A reader cannot tell a rejected finding from one nobody read. |
 | Empty is a result | The skill is told not to pad. Report that it ran and found nothing. |
@@ -655,7 +729,7 @@ none of them looks for a NEW correctness defect.
 | Round two reviews the delta, added 2026-11-16 (owner ruling) | From round two, also name `<last reviewed head>..HEAD` in the review arguments. |
 | What you do with a round-two finding | **Ship, and hand the notes to the Manager for the pull request body.** Naming an open finding is not a failure to fix it; hiding one is. |
 | A final unrepaired round, added 2026-10-29 | If a fix commit landed after the last review that ran, run one more round on the pushed head, fix nothing it finds, ship its findings, and write the QA line as `Rounds: 2 + 1 unrepaired` (decision d20261029T165623191-578690). |
-| After each round | **Run `review_tag.py --target <nonce> --since "$T"`**, with the round's nonce. It is `scripts/quality/review_tag.py` in korus, and section 4e says how to run it from another repository and what to quote. |
+| After each round | **Run `review_tag.py --target <nonce> --since <time>`**, with the round's nonce and start time typed literally. It is `scripts/quality/review_tag.py` in korus, and section 4e says how to run it from another repository and what to quote. |
 | What you leave behind | **The QA line of section 4e.** It is the only trace of this step that a later seat can see. |
 
 **The review-standards example began `xhigh.` until 2026-10-13, and the period kept the level from
@@ -760,6 +834,31 @@ tag. This table says which shapes exist, never which one you will get.
 traced. **Name the level, the tag and the outcome in your exit report.** A review whose scope nobody
 can see is the gate that examined nothing.
 
+#### The argument line carries the rules to every fork
+
+**CHANGED 2026-12-05**, with the standing rules' *One plain command per shell call, and a refusal
+ends that act*, which names the authority. The arguments are this one line. `<sha>` is the
+40-character value you read with `git rev-parse origin/main`, typed literally.
+
+```
+xhigh round-<hex> Review this branch's diff against origin/main; read docs/REVIEW-STANDARDS.md as it stands at <sha> (run git show <sha>:docs/REVIEW-STANDARDS.md) and apply its rules. Rules for you and every agent you start: read files with Read, Grep and Glob; each shell call is one plain command, with no chaining, pipe, loop, heredoc or here-string, command substitution, subshell, background job, redirect, cd or Set-Location, and no bash -c, sh -c, cmd /c or pwsh -Command wrapper; run no git fetch; write nothing outside the scratchpad directory your system prompt names; never enter another session's worktree; at any refusal by a hook, guard, classifier, permission rule or the sandbox, stop that act, with no split, no reroute and no retry; end your report with one Refusals line: none (checked: own turn and each helper's report), or one entry per refusal naming the check, the time, the kind of act and whether the agent stopped, with a helper that gave no such line listed as not reported. Give each agent you start the text from "read files with Read" to "listed as not reported", and never this line's opening or its round tag.
+```
+
+**What the two changed rows read before.** First the opening sentence of *Which copy of the
+review-standards file*, whose last sentence is unchanged. Then the line that *The review-standards
+arguments in MessageFoundry* held.
+
+```
+Have the skill fetch and read the file as it stands at `origin/main`, never your worktree's copy, so a change to it is not reviewed against itself.
+xhigh round-<hex> Review this branch's diff against origin/main; read docs/REVIEW-STANDARDS.md as it stands at origin/main (run git fetch origin main, then git show origin/main:docs/REVIEW-STANDARDS.md) and apply its rules.
+```
+
+**The other rows from *Pin the sha yourself* to *The round's `Refusals:` line* are new that day.**
+The row *After each round*, and step 11, read `--since "$T"` until then.
+
+**Not measured here: whether a fork obeys the line.** The `Refusals:` line is the fork's own
+account, so read it as a claim.
+
 ---
 
 ### 4d. The handover: your last commit message and your report are the whole of what survives you
@@ -784,7 +883,7 @@ at most one row.
 Number the open findings as items. Write deferred scope as steps for the row your brief cites. Name
 the module of a finding about code you did not touch: it goes into that module's open row.
 
-**Your report to the Manager carries six things:**
+**Your report to the Manager carries seven things:**
 
 | Field | What it must hold |
 | --- | --- |
@@ -794,9 +893,14 @@ the module of a finding about code you did not touch: it goes into that module's
 | The skill's own first line, verbatim | Every round. Do not smooth it. This is the one place it is recorded, because 4e keeps the prose out of the QA line. |
 | What you RAN | Commands and their scope. *Report scope beside every number*. |
 | What you did NOT run | **Name each hosted-only leg by name.** A leg nobody names reads downstream as green. |
+| The refusal list | Every refusal you, each review fork and each subagent received. The standing rules' *One plain command per shell call, and a refusal ends that act* holds its rows. Name any round with a refused fork by its nonce. |
 
 **That table held five rows until 2026-09-22, and the opener had nowhere to land.** Section 4e sent
 it here while this list named no field for it, so the artifact 4e moved was moved to nowhere.
+
+**ADDED 2026-12-05: the refusal list row.** The table held six rows until then, and the sentence
+above it read *"carries six things"*. [MANAGER.md](MANAGER.md), *Carry each Builder's refusal list,
+verbatim*, says where the Manager puts it.
 
 **The report is a claim the Manager re-derives, not a fact it inherits.** At step 9 it checks the
 remote itself with `git ls-remote --heads origin`. Say the branch is pushed anyway: a check with
@@ -948,6 +1052,19 @@ T=$(date -u +%Y-%m-%dT%H:%M:%SZ)                                         # just 
 python scripts/quality/review_tag.py --target "$N" --since "$T"
 ```
 
+**ADDED 2026-12-05: the same recipe as plain commands.** The block above uses command
+substitution and a chain. So it is not for a Builder under the standing rules' *One plain command
+per shell call, and a refusal ends that act*. Run these two, each as its own call:
+
+```
+python -c "print('round-' + __import__('secrets').token_hex(5))"
+python -c "print(__import__('datetime').datetime.now(__import__('datetime').UTC).strftime('%Y-%m-%dT%H:%M:%SZ'))"
+```
+
+Check the nonce is `round-` plus 10 hex characters. Then type both values literally into the Skill
+arguments and into the `review_tag.py` command. The Skill arguments are 4c's line, not the short
+form in the block's comment. `datetime.UTC` needs Python 3.11 or later.
+
 **The nonce goes after the level, never before it.** 4c says the level must be the bare first
 word to parse; the skill drops it from its `Review target` line, which then starts with the nonce.
 This branch's last round ran with `xhigh round-<hex> ...` and its fork carried the `xhigh` tag.
@@ -1093,6 +1210,15 @@ curl -fsSL -o "$d/review_tag.py" \
 echo "review_tag.py at $sha" &&
 python "$d/review_tag.py" --target "$N" --since "$T"
 ```
+
+**NARROWED 2026-12-05.** That block is a chain with command substitution, so a Builder does not run
+it in that form. Run each step as its own plain command from the start. Make a new directory with a
+name no other agent would pick. Read the SHA, download the tool at that SHA into it, then run it.
+
+Type the SHA, the path and the time literally. Stop at the first step that fails or is refused. A
+refused step goes in your refusal list.
+
+The standing rules' *One plain command per shell call, and a refusal ends that act* holds the rule.
 
 **Name the SHA in your report under 4d,** so the tool that read the tag is a fixed file. Where a
 step before the last fails, the Tag field reads `not read: fetch failed`. That is not
